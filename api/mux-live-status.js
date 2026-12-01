@@ -1,4 +1,9 @@
+import { handleClip } from '../src/clip-server.mjs';
+
+// /api/clip se reescribe a esta función (vercel.json) para no superar el límite de funciones del plan.
 export default async function handler(req, res) {
+  if (req.query?.clip) return handleClip(req, res);
+
   if (req.method !== 'GET') {
     return res.status(405).json({ error: 'Method Not Allowed' });
   }

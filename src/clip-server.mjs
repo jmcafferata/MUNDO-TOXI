@@ -83,7 +83,7 @@ async function deleteClip(assetId, res) {
   return res.status(result.ok ? 200 : 502).json({ ok: result.ok });
 }
 
-export default async function handler(req, res) {
+export async function handleClip(req, res) {
   if (!process.env.MUX_TOKEN_ID || !process.env.MUX_TOKEN_SECRET || !process.env.CLIP_ADMIN_KEY) {
     console.error('Missing MUX_TOKEN_ID, MUX_TOKEN_SECRET or CLIP_ADMIN_KEY environment variables');
     return res.status(500).json({ error: 'Error de configuración del servidor' });

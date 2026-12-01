@@ -103,6 +103,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/clip",
+      "destination": "/api/mux-live-status?clip=1"
+    },
+    {
       "source": "/api/subscribe-university",
       "destination": "/api/signup?kind=university"
     },
