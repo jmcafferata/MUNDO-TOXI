@@ -226,7 +226,7 @@
             padding: 6px 0;
         }
         .back-btn:hover { color: var(--text); }
-        #watch-title { font-size: 1.25rem; font-weight: 600; margin-top: 16px; }
+        #watch-title { font-size: 1.25rem; font-weight: 600; margin-top: 16px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
         #watch-sub { color: var(--muted); font-size: 0.85rem; margin-top: 8px; }
 
         .watch-side { width: 380px; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -238,7 +238,7 @@
         .side-title { font-size: 0.86rem; font-weight: 500; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         .side-sub { color: var(--muted); font-size: 0.76rem; margin-top: 4px; }
 
-        /* ── Recorte (atajo Shift + 8) ── */
+        /* ── Recorte (mantener apretado el título 3 s) ── */
         #clip-panel {
             position: fixed;
             right: 20px;
@@ -255,6 +255,7 @@
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
         }
         #clip-panel[hidden] { display: none; }
+        @media (max-width: 640px) { #clip-panel { left: 12px; right: 12px; bottom: 12px; width: auto; } }
         .clip-title { font-size: 0.9rem; font-weight: 600; }
         .clip-row { display: flex; align-items: center; gap: 8px; }
         .clip-row label { width: 28px; font-size: 0.8rem; color: var(--muted); }
@@ -1030,7 +1031,7 @@
             }
         }
 
-        // ── Recorte: Shift + 8 abre IN/OUT y baja un .mp4 recortado (clip de Mux vía /api/clip) ──
+        // ── Recorte: el panel IN/OUT baja un .mp4 recortado (clip de Mux vía /api/clip) ──
         const clipPanel = document.getElementById('clip-panel');
         const clipIn = document.getElementById('clip-in');
         const clipOut = document.getElementById('clip-out');
@@ -1065,12 +1066,28 @@
             if (open) clipIn.focus();
         }
 
-        document.addEventListener('keydown', event => {
-            if (event.code !== 'Digit8' || !event.shiftKey || event.ctrlKey || event.altKey || event.metaKey) return;
-            if (!currentVideo || event.target.closest?.('input, textarea')) return;
-            event.preventDefault();
-            setClipPanel(clipPanel.hidden);
+        // Mantener apretado el título 3 segundos abre/cierra el panel (mouse y táctil).
+        let clipHoldTimer = null;
+        let clipHoldOrigin = null;
+        function cancelClipHold() {
+            clearTimeout(clipHoldTimer);
+            clipHoldTimer = null;
+        }
+        watchTitle.addEventListener('pointerdown', event => {
+            if (!currentVideo || (event.pointerType === 'mouse' && event.button !== 0)) return;
+            clipHoldOrigin = { x: event.clientX, y: event.clientY };
+            cancelClipHold();
+            clipHoldTimer = setTimeout(() => {
+                clipHoldTimer = null;
+                if (navigator.vibrate) navigator.vibrate(40);
+                setClipPanel(clipPanel.hidden);
+            }, 3000);
         });
+        watchTitle.addEventListener('pointermove', event => {
+            if (clipHoldTimer && Math.hypot(event.clientX - clipHoldOrigin.x, event.clientY - clipHoldOrigin.y) > 12) cancelClipHold();
+        });
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach(type => watchTitle.addEventListener(type, cancelClipHold));
+        watchTitle.addEventListener('contextmenu', event => event.preventDefault());
         clipPanel.addEventListener('keydown', event => {
             if (event.key === 'Escape') setClipPanel(false);
             if (event.key === 'Enter' && event.target.tagName === 'INPUT') clipDownload.click();
