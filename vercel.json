@@ -104,7 +104,7 @@
   "rewrites": [
     {
       "source": "/api/clip",
-      "destination": "/api/mux-live-status?clip=1"
+      "destination": "/api/most-viewed?clip=1"
     },
     {
       "source": "/api/subscribe-university",
