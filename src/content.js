@@ -170,7 +170,8 @@ export const CONTENT_SOURCE = [
   { id: 'mPjmV4M6XqBRFrJ601lCbF8C6fT8fxE2GOvxbRA2rKj4', duration: 7173.24, title: 'Primera Masterclass de Alfredo Cafferata — MERS', slug: '', type: 'vivo', year: 2026, onTV: true, release: '2026-08-06T16:41:23', collections: ['agro-toxi', 'toxi-university'] },
   { id: 'Zwiioqa2AnWflY2z77Bte4sw8NvhxRisvrhhD6N01liY', duration: 6196.722667, title: 'Segunda Masterclass de Alfredo Cafferata — MERS', slug: '', type: 'vivo', year: 2026, onTV: true, release: '2026-08-06T16:39:49', collections: ['agro-toxi', 'toxi-university'] },
   { id: 'f4FM8I2o601E8lEOzmrFv19d2Dl01lItUURwcP3HxDup4', duration: 5158.922667, title: 'Tercera Masterclass de Alfredo Cafferata — MERS', slug: '', type: 'vivo', year: 2026, onTV: true, release: '2026-08-06T16:39:48', collections: ['agro-toxi', 'toxi-university'] },
-  
+  { id: 'tO6fLZLhMaKNEdsPPtavrKgXrEwKTqjCR1xhyI00rvM00', duration: 87, title: 'El MERS llegó a Ballesteros', slug: '', type: 'documental', year: 2026, onTV: true, release: '2026-12-01T19:00:00', collections: ['agro-toxi', 'toxi-noticias'] },
+
   // DOCUMENTALES
   { id: 'jRBL9g01D6l9rIIL419200N4ZOQyA0202n9P02lI02eBof02IY', duration: 80.830756, title: '¿Qué es Mamarracho?', slug: '', type: 'promocional', year: 2023, onTV: true, release: '2026-03-07T03:18:38', collections: ['toxi-kids'] },
   { id: '2M1OrsTy02LXxW9WxTqMgUxyCiKPzsjjPkor7ZCL9CfE', duration: 230.480256, title: 'Viaje a la Luna', slug: '', type: 'musical', year: 2025, onTV: true, release: '2026-03-07T03:16:54', collections: ['toxi-kids'] },

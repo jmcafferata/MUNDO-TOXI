@@ -103,6 +103,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/clip",
+      "destination": "/api/most-viewed?clip=1"
+    },
+    {
       "source": "/api/subscribe-university",
       "destination": "/api/signup?kind=university"
     },
@@ -129,6 +133,10 @@
     {
       "source": "/trabajos",
       "destination": "/trabajos.html"
+    },
+    {
+      "source": "/games",
+      "destination": "/games.html"
     },
     {
       "source": "/store",

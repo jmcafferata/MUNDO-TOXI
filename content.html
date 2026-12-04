@@ -549,7 +549,7 @@
                     </div>
                 </div>
             `;
-            wrap.onclick = () => openWatch(video);
+            wrap.onclick = () => { location.href = `/player#${video.id}`; };
             return wrap;
         }
 
@@ -659,7 +659,7 @@
                         <div class="side-sub">${metaLine(v)}</div>
                     </div>
                 `;
-                side.onclick = () => openWatch(v);
+                side.onclick = () => { location.href = `/player#${v.id}`; };
                 watchSide.appendChild(side);
             });
 

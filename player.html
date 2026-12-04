@@ -42,6 +42,31 @@
             text-transform: uppercase; text-decoration: none;
         }
         .powered img { height: 22px; }
+        .powered { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+
+        /* ── Recorte (mantener apretado el logo 3 s) ── */
+        #clip-panel {
+            position: fixed; right: 16px; bottom: 84px; z-index: 50; width: 300px;
+            display: flex; flex-direction: column; gap: 10px; padding: 14px;
+            background: #181818; border: 1px solid #303030; border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+        #clip-panel[hidden] { display: none; }
+        @media (max-width: 640px) { #clip-panel { left: 12px; right: 12px; width: auto; } }
+        .clip-title { font-size: 13px; font-weight: bold; }
+        .clip-row { display: flex; align-items: center; gap: 8px; }
+        .clip-row label { width: 28px; font-size: 12px; color: #aaa; }
+        .clip-row input {
+            flex: 1; min-width: 0; padding: 7px 10px; background: #121212; color: #f1f1f1;
+            border: 1px solid #303030; border-radius: 8px; font: inherit; font-size: 14px;
+        }
+        .clip-row button, #clip-download {
+            padding: 7px 10px; background: #272727; color: #f1f1f1; border: 1px solid #303030;
+            border-radius: 8px; font-size: 12px; cursor: pointer;
+        }
+        #clip-download { background: #fff; color: #000; font-weight: bold; font-size: 13px; padding: 9px 10px; }
+        #clip-download:disabled { opacity: 0.6; cursor: wait; }
+        #clip-status { min-height: 1.1em; font-size: 12px; color: #aaa; }
     </style>
 </head>
 <body>
@@ -63,17 +88,36 @@
             </a>
         </div>
     </div>
+
+    <div id="clip-panel" hidden>
+        <div class="clip-title">Descargar recorte</div>
+        <div class="clip-row">
+            <label for="clip-in">IN</label>
+            <input id="clip-in" type="text" inputmode="numeric" placeholder="0:00" autocomplete="off" />
+            <button type="button" data-clip-now="clip-in" title="Usar el tiempo actual del video">Ahora</button>
+        </div>
+        <div class="clip-row">
+            <label for="clip-out">OUT</label>
+            <input id="clip-out" type="text" inputmode="numeric" placeholder="0:30" autocomplete="off" />
+            <button type="button" data-clip-now="clip-out" title="Usar el tiempo actual del video">Ahora</button>
+        </div>
+        <button type="button" id="clip-download">Descargar recorte</button>
+        <div id="clip-status" role="status" aria-live="polite"></div>
+    </div>
     <script>
         const player = document.getElementById('player');
         const errorBox = document.getElementById('error');
+        let currentId = null;
 
         function load() {
             const id = decodeURIComponent(location.hash.slice(1)).trim();
             if (!/^[A-Za-z0-9_-]+$/.test(id)) {
+                currentId = null;
                 player.style.display = 'none';
                 errorBox.style.display = 'flex';
                 return;
             }
+            currentId = id;
             player.style.display = '';
             errorBox.style.display = 'none';
             player.setAttribute('playback-id', id);
@@ -90,6 +134,152 @@
                 label.textContent = 'Error';
             }
             setTimeout(() => { label.textContent = 'Copiar link'; }, 1500);
+        });
+
+        // ── Recorte: mantener apretado el logo 3 s abre/cierra el panel IN/OUT y baja un .mp4 recortado ──
+        const clipPanel = document.getElementById('clip-panel');
+        const clipIn = document.getElementById('clip-in');
+        const clipOut = document.getElementById('clip-out');
+        const clipDownload = document.getElementById('clip-download');
+        const clipStatus = document.getElementById('clip-status');
+        const CLIP_KEY = 'toxi.clipKey';
+
+        function parseClipTime(text) {
+            const parts = text.trim().replace(',', '.').split(':');
+            if (!text.trim() || parts.length > 3 || parts.some(p => !/^\d+(\.\d+)?$/.test(p))) return NaN;
+            return parts.reduce((total, p) => total * 60 + Number(p), 0);
+        }
+
+        function clipTimeLabel(sec) {
+            const t = Math.round(sec);
+            const h = Math.floor(t / 3600);
+            const m = Math.floor((t % 3600) / 60);
+            const s = t % 60;
+            return h ? `${h}h${String(m).padStart(2, '0')}m${String(s).padStart(2, '0')}s` : `${m}m${String(s).padStart(2, '0')}s`;
+        }
+
+        function clockTime(sec) {
+            const t = Math.floor(sec);
+            const h = Math.floor(t / 3600);
+            const mm = String(Math.floor((t % 3600) / 60)).padStart(2, '0');
+            const ss = String(t % 60).padStart(2, '0');
+            return h ? `${h}:${mm}:${ss}` : `${Math.floor(t / 60)}:${ss}`;
+        }
+
+        function setClipPanel(open) {
+            clipPanel.hidden = !open;
+            if (open) clipIn.focus();
+        }
+
+        const holdTarget = document.querySelector('.powered');
+        let clipHoldTimer = null;
+        let clipHoldOrigin = null;
+        let clipHoldFired = false;
+        function cancelClipHold() {
+            clearTimeout(clipHoldTimer);
+            clipHoldTimer = null;
+        }
+        holdTarget.addEventListener('pointerdown', event => {
+            if (!currentId || (event.pointerType === 'mouse' && event.button !== 0)) return;
+            clipHoldOrigin = { x: event.clientX, y: event.clientY };
+            clipHoldFired = false;
+            cancelClipHold();
+            clipHoldTimer = setTimeout(() => {
+                clipHoldTimer = null;
+                clipHoldFired = true;
+                if (navigator.vibrate) navigator.vibrate(40);
+                setClipPanel(clipPanel.hidden);
+            }, 3000);
+        });
+        holdTarget.addEventListener('pointermove', event => {
+            if (clipHoldTimer && Math.hypot(event.clientX - clipHoldOrigin.x, event.clientY - clipHoldOrigin.y) > 12) cancelClipHold();
+        });
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach(type => holdTarget.addEventListener(type, cancelClipHold));
+        holdTarget.addEventListener('contextmenu', event => event.preventDefault());
+        // Después de una pulsación larga no se sigue el link a toxi.media.
+        holdTarget.addEventListener('click', event => {
+            if (clipHoldFired) event.preventDefault();
+            clipHoldFired = false;
+        });
+
+        clipPanel.addEventListener('keydown', event => {
+            if (event.key === 'Escape') setClipPanel(false);
+            if (event.key === 'Enter' && event.target.tagName === 'INPUT') clipDownload.click();
+        });
+        clipPanel.querySelectorAll('[data-clip-now]').forEach(button => {
+            button.addEventListener('click', () => {
+                document.getElementById(button.dataset.clipNow).value = clockTime(player.currentTime || 0);
+            });
+        });
+
+        async function clipRequest(method, url, key, body) {
+            const response = await fetch(url, {
+                method,
+                headers: { 'Content-Type': 'application/json', 'x-clip-key': key },
+                body: body ? JSON.stringify(body) : undefined,
+            });
+            const data = await response.json().catch(() => ({}));
+            if (response.status === 401) localStorage.removeItem(CLIP_KEY);
+            if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
+            return data;
+        }
+
+        async function saveClip(url, filename) {
+            try {
+                const response = await fetch(url);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(await response.blob());
+                link.download = filename;
+                link.click();
+                setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+                return true;
+            } catch (error) {
+                console.warn('[TOXI][RECORTE] descarga directa falló, abro el archivo', error);
+                window.open(`${url}?download=${encodeURIComponent(filename)}`, '_blank');
+                return false;
+            }
+        }
+
+        clipDownload.addEventListener('click', async () => {
+            const playbackId = currentId;
+            const start = parseClipTime(clipIn.value);
+            const end = parseClipTime(clipOut.value);
+            if (!playbackId) return;
+            if (Number.isNaN(start) || Number.isNaN(end)) { clipStatus.textContent = 'Poné IN y OUT como 90, 1:30 o 1:02:03.'; return; }
+            if (end <= start) { clipStatus.textContent = 'OUT tiene que ser mayor que IN.'; return; }
+
+            let key = localStorage.getItem(CLIP_KEY);
+            if (!key) {
+                key = (prompt('Clave de recortes') || '').trim();
+                if (!key) return;
+                localStorage.setItem(CLIP_KEY, key);
+            }
+
+            clipDownload.disabled = true;
+            try {
+                clipStatus.textContent = 'Creando recorte en Mux…';
+                const { assetId } = await clipRequest('POST', '/api/clip', key, { playbackId, start, end });
+
+                let ready = null;
+                for (let attempt = 0; attempt < 200 && !ready; attempt++) {
+                    await new Promise(resolve => setTimeout(resolve, 3000));
+                    clipStatus.textContent = `Procesando recorte… ${attempt * 3}s`;
+                    const data = await clipRequest('GET', `/api/clip?assetId=${assetId}`, key);
+                    if (data.status === 'errored') throw new Error('Mux no pudo procesar el recorte.');
+                    if (data.status === 'ready') ready = data;
+                }
+                if (!ready) throw new Error('El recorte tardó demasiado. Probá de nuevo.');
+
+                clipStatus.textContent = 'Descargando…';
+                const saved = await saveClip(ready.url, `toxi-recorte_${clipTimeLabel(start)}-${clipTimeLabel(end)}.mp4`);
+                if (saved) clipRequest('DELETE', `/api/clip?assetId=${assetId}`, key).catch(() => {});
+                clipStatus.textContent = saved ? 'Listo, recorte descargado.' : 'Se abrió el recorte en otra pestaña.';
+            } catch (error) {
+                clipStatus.textContent = error.message;
+            } finally {
+                clipDownload.disabled = false;
+            }
         });
     </script>
 </body>
