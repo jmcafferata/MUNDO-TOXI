@@ -1,16 +1,20 @@
 import { defineConfig } from 'vite';
 import { readdirSync } from 'fs';
-import { resolve } from 'path';
+import { resolve, relative } from 'path';
 import { VitePWA } from 'vite-plugin-pwa';
 
 const universityDir = resolve(__dirname, 'university');
+const universityPages = (dir) =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+    entry.isDirectory()
+      ? universityPages(resolve(dir, entry.name))
+      : entry.name.endsWith('.html') ? [resolve(dir, entry.name)] : []
+  );
 const universityInputs = Object.fromEntries(
-  readdirSync(universityDir)
-    .filter((fileName) => fileName.endsWith('.html'))
-    .map((fileName) => [
-      `university_${fileName.replace(/\.html$/, '')}`,
-      resolve(universityDir, fileName),
-    ])
+  universityPages(universityDir).map((file) => [
+    `university_${relative(universityDir, file).replace(/\.html$/, '').replace(/[\\/]/g, '_')}`,
+    file,
+  ])
 );
 
 export default defineConfig({

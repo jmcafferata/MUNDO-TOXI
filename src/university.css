@@ -38,6 +38,7 @@ mux-player {
   --media-object-fit: contain;
 }
 .video { margin: 0 0 8px; }
+iframe.video { display: block; width: 100%; max-width: 960px; aspect-ratio: 16 / 9; border: 0; margin: 8px 0 16px; }
 .cover { display: block; max-width: 100%; height: auto; }
 
 form { margin: 8px 0; }

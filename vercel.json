@@ -42,6 +42,15 @@
       ]
     },
     {
+      "source": "/university/:course([a-z0-9-]+)/:lesson([a-z0-9-]+)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    {
       "source": "/sw.js",
       "headers": [
         {
@@ -277,6 +286,10 @@
     {
       "source": "/university/diseno-de-entornos-virtuales",
       "destination": "/university/diseno-entornos-virtuales.html"
+    },
+    {
+      "source": "/university/:course([a-z0-9-]+)/:lesson([a-z0-9-]+)",
+      "destination": "/university/:course/:lesson.html"
     },
     {
       "source": "/university/:slug([a-z0-9-]+)",
