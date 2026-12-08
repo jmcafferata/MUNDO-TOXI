@@ -715,7 +715,7 @@
                         <div class="countdown-unit"><strong id="countdown-minutes">00</strong><span>minutos</span></div>
                         <div class="countdown-unit"><strong id="countdown-seconds">00</strong><span>segundos</span></div>
                     </div>
-                    <p class="live-status" id="live-status">Martes 10 de noviembre · 18:30 h</p>
+                    <p class="live-status" id="live-status">Martes 15 de diciembre · 18:30 h</p>
                 </div>
                 <mux-player id="live-player" playback-id="LNRUGbgliNpiaJzOIWLIPn801PFMxBFHNKMtvhdvJsms"
                     metadata-video-title="Diseño de Entornos Virtuales — Próxima clase (TOXI VR)"
@@ -1089,6 +1089,51 @@
                                 accent-color="#ffffff" controls playsinline></mux-player>
                         </section>
 
+        <section class="free-sample" aria-labelledby="procedural-trees-class-title">
+            <p class="free-sample-label">Clase práctica en vivo</p>
+            <h2 id="procedural-trees-class-title">Generador de árboles procedural — Nacho Michalowicz</h2>
+            <p style="color:rgba(255,255,255,.65);font-weight:300;line-height:1.5;margin:0 0 1.25rem;">Clase práctica en vivo: armamos un generador de árboles procedural, a cargo de Nacho Michalowicz.</p>
+            <mux-player id="procedural-trees-player" playback-id="SXEeBitzDlCdMfNiG3crdF02I02FtNogSsl1K8kDGFbzo"
+                metadata-video-title="Generador de árboles procedural con Nacho Michalowicz (TOXI VR)"
+                accent-color="#ffffff" controls playsinline></mux-player>
+        </section>
+
+        <section class="free-sample" aria-labelledby="building-modules-1-title">
+            <p class="free-sample-label">Clase práctica en vivo</p>
+            <h2 id="building-modules-1-title">Terminamos los módulos de los edificios I — Nacho Michalowicz</h2>
+            <p style="color:rgba(255,255,255,.65);font-weight:300;line-height:1.5;margin:0 0 1.25rem;">Clase práctica en vivo: terminamos los módulos de los edificios, a cargo de Nacho Michalowicz.</p>
+            <mux-player id="building-modules-1-player" playback-id="OyAs00yyemffEIJaVEPLkVfK00d1SOfkjy6Slm13YdafI"
+                metadata-video-title="Terminamos los módulos de los edificios I con Nacho Michalowicz (TOXI VR)"
+                accent-color="#ffffff" controls playsinline></mux-player>
+        </section>
+
+        <section class="free-sample" aria-labelledby="building-modules-2-title">
+            <p class="free-sample-label">Clase práctica en vivo</p>
+            <h2 id="building-modules-2-title">Terminamos los módulos de los edificios II — Nacho Michalowicz</h2>
+            <p style="color:rgba(255,255,255,.65);font-weight:300;line-height:1.5;margin:0 0 1.25rem;">Clase práctica en vivo: terminamos los módulos de los edificios, a cargo de Nacho Michalowicz.</p>
+            <mux-player id="building-modules-2-player" playback-id="ouzHsvjCnOPYBCCabN00dtOae62EVvkhxwaMhpPiiODI"
+                metadata-video-title="Terminamos los módulos de los edificios II con Nacho Michalowicz (TOXI VR)"
+                accent-color="#ffffff" controls playsinline></mux-player>
+        </section>
+
+        <section class="free-sample" aria-labelledby="rising-1-title">
+            <p class="free-sample-label">Clase práctica en vivo</p>
+            <h2 id="rising-1-title">Empezamos a elevarnos I — Nacho Michalowicz</h2>
+            <p style="color:rgba(255,255,255,.65);font-weight:300;line-height:1.5;margin:0 0 1.25rem;">Clase práctica en vivo: armamos un puente modular, un sistema de partículas para simular nubes y empezamos una nave steampunk lowpoly, a cargo de Nacho Michalowicz.</p>
+            <mux-player id="rising-1-player" playback-id="t02e8FfE6RuAUUvDvp008rvGrBDOgovhc68I02fTlgIZpU"
+                metadata-video-title="Empezamos a elevarnos I con Nacho Michalowicz (TOXI VR)"
+                accent-color="#ffffff" controls playsinline></mux-player>
+        </section>
+
+        <section class="free-sample" aria-labelledby="rising-2-title">
+            <p class="free-sample-label">Clase práctica en vivo</p>
+            <h2 id="rising-2-title">Empezamos a elevarnos II — Nacho Michalowicz</h2>
+            <p style="color:rgba(255,255,255,.65);font-weight:300;line-height:1.5;margin:0 0 1.25rem;">Clase práctica en vivo: continuamos con el puente modular, las nubes y la nave steampunk lowpoly, a cargo de Nacho Michalowicz.</p>
+            <mux-player id="rising-2-player" playback-id="6qXbflxj3ol7Li004VRClZIE9EHDkA8MqvrStjGr8i02s"
+                metadata-video-title="Empezamos a elevarnos II con Nacho Michalowicz (TOXI VR)"
+                accent-color="#ffffff" controls playsinline></mux-player>
+        </section>
+
                         <footer>
             <div class="location"><span>📍</span> Rodríguez Peña 158, Buenos Aires</div>
             <div style="margin-top:3rem;opacity:.3;font-size:.8rem;">© 2026 TOXI Media</div>
@@ -1112,7 +1157,7 @@
         const livePlayer = document.getElementById('live-player');
         const liveCountdown = document.getElementById('live-countdown');
         const liveStatus = document.getElementById('live-status');
-        const classDate = new Date('2026-11-10T18:30:00-03:00');
+        const classDate = new Date('2026-12-15T18:30:00-03:00');
         const countdownElements = {
             days: document.getElementById('countdown-days'),
             hours: document.getElementById('countdown-hours'),
@@ -1140,7 +1185,7 @@
                     liveStatus.textContent = 'En vivo ahora';
                     return;
                 }
-                liveStatus.textContent = 'La clase comienza el martes 10 de noviembre a las 18:30 h';
+                liveStatus.textContent = 'La clase comienza el martes 15 de diciembre a las 18:30 h';
             } catch (error) {
                 console.error('No se pudo consultar el estado del live:', error);
             }
