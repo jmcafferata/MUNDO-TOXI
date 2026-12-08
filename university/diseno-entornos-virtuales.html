@@ -1,18 +1,15 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <link rel="icon" href="/favicon.ico">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Diseño de Entornos Virtuales | Toxi University</title>
     <script src="https://cdn.jsdelivr.net/npm/@mux/mux-player"></script>
-    <meta name="description"
-        content="Diseño de Entornos Virtuales, un curso del equipo TOXI VR sobre percepción, tecnología, interacción y evaluación de experiencias inmersivas.">
-    <meta name="theme-color" content="#000000">
+    <meta name="description" content="Diseño de Entornos Virtuales, un curso del equipo TOXI VR sobre percepción, tecnología, interacción y evaluación de experiencias inmersivas.">
+    <meta name="theme-color" content="#ffffff">
     <meta property="og:title" content="Diseño de Entornos Virtuales | Toxi University">
-    <meta property="og:description"
-        content="Un recorrido integral por el diseño de entornos virtuales, dictado por el equipo TOXI VR.">
+    <meta property="og:description" content="Un recorrido integral por el diseño de entornos virtuales, dictado por el equipo TOXI VR.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.toxi.media/university/diseno-de-entornos-virtuales">
     <meta property="og:site_name" content="TOXI University">
@@ -22,1138 +19,307 @@
     <meta property="og:image:alt" content="Diseño de Entornos Virtuales — TOXI VR">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Diseño de Entornos Virtuales | Toxi University">
-    <meta name="twitter:description"
-        content="Un recorrido integral por el diseño de entornos virtuales, dictado por el equipo TOXI VR.">
+    <meta name="twitter:description" content="Un recorrido integral por el diseño de entornos virtuales, dictado por el equipo TOXI VR.">
     <meta name="twitter:image" content="https://www.toxi.media/images/entornos-virtuales-og.jpg">
     <meta name="twitter:image:alt" content="Diseño de Entornos Virtuales — TOXI VR">
     <link rel="canonical" href="https://www.toxi.media/university/diseno-de-entornos-virtuales">
     <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="stylesheet" href="../src/style.css">
+    <link rel="stylesheet" href="../src/university.css">
     <style>
-        :root {
-            --accent-color: #fff;
-            --timeline-line-color: rgba(255, 255, 255, .2);
-        }
-
-        @font-face {
-            font-family: 'Helvetica Now';
-            src: url('/HelveticaNowDisplay-Bold.otf') format('opentype');
-            font-weight: bold;
-        }
-
-        @font-face {
-            font-family: 'Helvetica Now';
-            src: url('/HelveticaNowDisplay-Light.otf') format('opentype');
-            font-weight: 300;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            background: #000;
-            color: #fff;
-            font-family: 'Helvetica Now', 'Helvetica', 'Arial', sans-serif;
-            overflow-y: auto;
-            margin: 0;
-        }
-
-        .university-container {
-            position: relative;
-            min-height: 100vh;
-            width: 100%;
-            overflow-x: hidden;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding-bottom: 140px;
-        }
-
-        .university-container::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background: radial-gradient(1648px 1200px at 50% 0%, rgba(255, 255, 255, .06), transparent 60%), radial-gradient(900px 700px at 85% 35%, rgba(255, 255, 255, .05), transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, .02), rgba(0, 0, 0, .2) 60%, rgba(0, 0, 0, .6));
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .breadcrumb,
-        header,
-        .instructor-card,
-        .free-sample,
-        .syllabus-section,
-        footer {
-            position: relative;
-            z-index: 1;
-        }
-
-        .breadcrumb {
-            width: 100%;
-            max-width: 900px;
-            padding: 1.5rem 1rem 0;
-        }
-
-        .breadcrumb a {
-            color: rgba(255, 255, 255, .5);
-            text-decoration: none;
-            font-size: .9rem;
-        }
-
-        .breadcrumb a:hover {
-            color: #fff;
-        }
-
-        .reference-links a {
-            color: #fff;
-        }
-
-        .reference-links a:hover {
-            color: rgba(255, 255, 255, .7);
-        }
-
-        header {
-            text-align: center;
-            padding: 3rem 1rem 4rem;
-            max-width: 980px;
-            width: 100%;
-        }
-
-        .logo-container {
-            margin-bottom: 2rem;
-            display: flex;
-            justify-content: center;
-        }
-
-        .logo-img {
-            opacity: .9;
-            height: auto;
-            max-width: 250px;
-            max-height: 80px;
-        }
-
-        header h1 {
-            font-size: 3.5rem;
-            line-height: 1.1;
-            margin: 0 0 1.5rem;
-            text-transform: uppercase;
-            letter-spacing: -.02em;
-            background: linear-gradient(180deg, #fff, #ccc);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-
-
-        header h1 span {
-            display: block;
-            margin-top: 10px;
-            font-size: .6em;
-            font-weight: 300;
-            text-transform: none;
-        }
-
-        header p {
-            font-size: 1.3rem;
-            color: rgba(255, 255, 255, .7);
-            font-weight: 300;
-            line-height: 1.5;
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .class-recording {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            margin-top: 1rem;
-        }
-
-        .class-recording iframe {
-            display: block;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-
-        .instructor-card {
-            width: 90%;
-            max-width: 760px;
-            margin: 0 auto 4rem;
-            padding: 3rem;
-            border-radius: 20px;
-            background: linear-gradient(160deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02));
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, .08);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
-            text-align: center;
-        }
-
-        .instructor-card h2 {
-            font-size: 2.2rem;
-            margin: 0 0 .5rem;
-            text-transform: uppercase;
-        }
-
-        .instructor-card p {
-            color: var(--accent-color);
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: .1em;
-            font-size: 1rem;
-            margin: 0 0 2rem;
-        }
-
-        .team {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .tag {
-            background: rgba(255, 255, 255, .05);
-            padding: 10px 16px;
-            border-radius: 100px;
-            font-size: .9rem;
-            font-weight: 300;
-            border: 1px solid rgba(255, 255, 255, .1);
-            color: rgba(255, 255, 255, .9);
-        }
-
-        .free-sample {
-            width: 90%;
-            max-width: 900px;
-            margin: 0 auto 4rem;
-        }
-
-        .free-sample-label {
-            color: var(--accent-color);
-            font-size: .85rem;
-            font-weight: bold;
-            letter-spacing: .12em;
-            margin: 0 0 .75rem;
-            text-transform: uppercase;
-        }
-
-        .free-sample h2 {
-            font-size: 1.8rem;
-            margin: 0 0 1.25rem;
-        }
-
-        .live-stage+#free-sample-title {
-            margin-top: 1rem;
-        }
-
-        .free-sample mux-player {
-            display: block;
-            width: 100%;
-            aspect-ratio: 16/9;
-            --media-object-fit: contain;
-            --media-background-color: #090909;
-            border: 1px solid rgba(255, 255, 255, .12);
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
-        }
-
-        .live-stage {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16/9;
-            border: 1px solid rgba(255, 255, 255, .12);
-            border-radius: 8px;
-            overflow: hidden;
-            background: #050505;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
-        }
-
-        .live-stage mux-player {
-            border: 0;
-            box-shadow: none;
-        }
-
-        .live-stage mux-player[hidden] {
-            display: none !important;
-        }
-
-        .live-countdown {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 2rem;
-            background: radial-gradient(circle at center, rgba(255, 255, 255, .12), transparent 60%), #050505;
-        }
-
-        .live-countdown[hidden] {
-            display: none !important;
-        }
-
-        .live-countdown .logo-img {
-            width: min(50%, 250px);
-            margin-bottom: 2rem;
-        }
-
-        .live-countdown-label {
-            color: var(--accent-color);
-            font-size: .85rem;
-            font-weight: bold;
-            letter-spacing: .15em;
-            text-transform: uppercase;
-        }
-
-        .countdown-time {
-            display: flex;
-            gap: clamp(.6rem, 3vw, 2rem);
-            margin: 1rem 0;
-        }
-
-        .countdown-unit strong {
-            display: block;
-            font-size: clamp(1.8rem, 5vw, 3.5rem);
-            line-height: 1;
-        }
-
-        .countdown-unit span {
-            display: block;
-            margin-top: .5rem;
-            color: rgba(255, 255, 255, .55);
-            font-size: .7rem;
-            letter-spacing: .12em;
-            text-transform: uppercase;
-        }
-
-        .live-status {
-            margin: 1rem 0 0;
-            color: rgba(255, 255, 255, .65);
-            font-size: .9rem;
-        }
-
-        .course-material {
-            position: relative;
-            z-index: 1;
-            width: 90%;
-            max-width: 900px;
-            margin: 0 auto 4rem;
-            text-align: center;
-        }
-
-        .course-books {
-            display: flex;
-            justify-content: center;
-            align-items: flex-end;
-            gap: 1.5rem;
-        }
-
-        .course-books img {
-            display: block;
-            width: min(42%, 250px);
-            height: 300px;
-            object-fit: cover;
-            border: 1px solid rgba(255, 255, 255, .14);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, .5);
-        }
-
-        .course-books img:first-child {
-            height: 340px;
-        }
-
-        .course-material-caption {
-            color: rgba(255, 255, 255, .6);
-            font-size: .85rem;
-            font-weight: 300;
-            margin: 1rem 0 0;
-        }
-
-        .syllabus-section {
-            width: 100%;
-            max-width: 900px;
-            padding: 0 2rem;
-            margin-bottom: 4rem;
-        }
-
-        .syllabus-title {
-            text-align: center;
-            margin: 0 0 3rem;
-            font-size: 1.8rem;
-            text-transform: uppercase;
-            letter-spacing: .1em;
-            color: rgba(255, 255, 255, .6);
-            font-weight: 300;
-            border-bottom: 1px solid rgba(255, 255, 255, .1);
-            padding-bottom: 2rem;
-            display: block;
-        }
-
-        .timeline {
-            position: relative;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .timeline::after {
-            content: '';
-            position: absolute;
-            width: 1px;
-            background: linear-gradient(180deg, transparent, var(--timeline-line-color) 10%, var(--timeline-line-color) 90%, transparent);
-            top: 0;
-            bottom: 0;
-            left: 20px;
-        }
-
-        .timeline-item {
-            padding: 0 0 2.5rem 60px;
-            position: relative;
-        }
-
-        .timeline-item::after {
-            content: '';
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            left: 15.5px;
-            background: #000;
-            border: 2px solid var(--accent-color);
-            top: 5px;
-            border-radius: 50%;
-            z-index: 2;
-            box-shadow: 0 0 15px rgba(255, 255, 255, .25);
-        }
-
-        .timeline-content {
-            background: rgba(255, 255, 255, .03);
-            padding: 1.5rem 2rem;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, .05);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .timeline-content::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 4px;
-            height: 100%;
-            background: var(--accent-color);
-            opacity: .5;
-        }
-
-        .timeline-content h3 {
-            color: #fff;
-            font-size: 1.3rem;
-            margin: 0 0 1rem;
-            font-weight: bold;
-        }
-
-        .chapter {
-            color: var(--accent-color);
-            font-size: .8rem;
-            letter-spacing: .1em;
-            text-transform: uppercase;
-            display: block;
-            margin-bottom: .4rem;
-        }
-
-        .syllabus-part {
-            margin-bottom: 1rem;
-        }
-
-        .syllabus-part>summary {
-            cursor: pointer;
-            list-style: none;
-            padding: 1.25rem 1.5rem;
-            color: #fff;
-            font-size: 1.1rem;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: .06em;
-            background: rgba(255, 255, 255, .05);
-            border: 1px solid rgba(255, 255, 255, .12);
-            border-radius: 8px;
-            transition: background .25s ease, border-color .25s ease;
-        }
-
-        .syllabus-part>summary::-webkit-details-marker {
-            display: none;
-        }
-
-        .syllabus-part>summary::before {
-            content: '+';
-            display: inline-block;
-            width: 1.2em;
-            color: var(--accent-color);
-            font-size: 1.3em;
-            font-weight: 300;
-        }
-
-        .syllabus-part[open]>summary {
-            background: rgba(255, 255, 255, .12);
-            border-color: rgba(255, 255, 255, .45);
-        }
-
-        .syllabus-part[open]>summary::before {
-            content: '−';
-        }
-
-        .syllabus-part>summary:focus-visible {
-            outline: 2px solid #fff;
-            outline-offset: 3px;
-        }
-
-        .syllabus-part .timeline {
-            padding-top: 1.5rem;
-        }
-
-        .topics {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            columns: 2;
-            column-gap: 2rem;
-        }
-
-        .topics li {
-            color: rgba(255, 255, 255, .7);
-            font-weight: 300;
-            font-size: 1rem;
-            line-height: 1.45;
-            margin: .35rem 0;
-            break-inside: avoid;
-        }
-
-        .topics li::before {
-            content: '+';
-            color: var(--accent-color);
-            margin-right: .55rem;
-        }
-
-        footer {
-            text-align: center;
-            padding: 3rem 2rem 6rem;
-            width: 100%;
-        }
-
-        .location {
-            font-size: 1rem;
-            color: rgba(255, 255, 255, .6);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 255, 255, .05);
-            padding: 10px 20px;
-            border-radius: 50px;
-        }
-
-        .signup-fixed-bar {
-            position: fixed;
-            left: 0;
-            bottom: 12px;
-            width: 100%;
-            z-index: 20;
-            background: rgba(10, 10, 10, .85);
-            backdrop-filter: blur(12px);
-            border-top: 1px solid rgba(255, 255, 255, .1);
-            padding: 1rem 1rem 1.25rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .signup-container {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            justify-content: center;
-            width: 100%;
-            max-width: 600px;
-        }
-
-        .email-input {
-            padding: 18px 24px;
-            border-radius: 4px;
-            border: 1px solid rgba(255, 255, 255, .1);
-            background: rgba(255, 255, 255, .05);
-            color: #fff;
-            font-size: 1.1rem;
-            flex-grow: 1;
-            min-width: 250px;
-            font-family: inherit;
-        }
-
-        .email-input:focus {
-            outline: none;
-            border-color: var(--accent-color);
-        }
-
-        .cta-button {
-            display: inline-block;
-            background: var(--accent-color);
-            color: #fff;
-            padding: 16px 24px;
-            text-decoration: none;
-            border-radius: 4px;
-            font-size: 1rem;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: .05em;
-            border: 0;
-            cursor: pointer;
-            font-family: inherit;
-        }
-
-        #form-message {
-            margin-top: .5rem;
-            min-height: 1.5rem;
-            font-size: 1rem;
-            font-weight: 300;
-        }
-
-        .success-msg {
-            color: #4ade80;
-        }
-
-        .error-msg {
-            color: #f87171;
-        }
-
-        .loading-msg {
-            color: #94a3b8;
-        }
-
-        @media screen and (min-width:700px) {
-            .signup-fixed-bar {
-                flex-direction: row;
-                justify-content: center;
-                gap: 1.5rem;
-            }
-
-            .signup-fixed-bar #form-message {
-                margin-top: 0;
-            }
-        }
-
-        @media screen and (max-width:600px) {
-            header h1 {
-                font-size: 2.2rem;
-            }
-
-            .instructor-card {
-                padding: 2rem 1.5rem;
-            }
-
-            .course-books {
-                gap: .75rem;
-            }
-
-            .course-books img {
-                width: 46%;
-                height: 220px;
-            }
-
-            .course-books img:first-child {
-                height: 250px;
-            }
-
-            .syllabus-section {
-                padding: 0 1rem;
-            }
-
-            .syllabus-part>summary {
-                padding: 1rem;
-                font-size: .95rem;
-            }
-
-            .timeline::after {
-                left: 15px;
-            }
-
-            .timeline-item::after {
-                left: 10px;
-            }
-
-            .timeline-item {
-                padding-left: 45px;
-            }
-
-            .timeline-content {
-                padding: 1.25rem;
-            }
-
-            .topics {
-                columns: 1;
-            }
-
-            .university-container {
-                padding-bottom: 170px;
-            }
-
-            .email-input {
-                min-width: 0;
-            }
-        }
+        [hidden] { display: none !important; }
+        iframe { display: block; width: 100%; max-width: 960px; aspect-ratio: 16 / 9; border: 0; margin: 8px 0 16px; }
     </style>
 </head>
-
 <body>
-    <div class="university-container">
-        <section class="free-sample" aria-labelledby="free-sample-title">
-            <div class="live-stage">
-                <div class="live-countdown" id="live-countdown" aria-live="polite">
-                    <img src="/university-logo.png" onerror="this.src='/toxi-logo-white.png'" alt="TOXI University"
-                        class="logo-img">
-                    <div class="live-countdown-label">Comienza en</div>
-                    <div class="countdown-time" aria-label="Cuenta regresiva">
-                        <div class="countdown-unit"><strong id="countdown-days">00</strong><span>días</span></div>
-                        <div class="countdown-unit"><strong id="countdown-hours">00</strong><span>horas</span></div>
-                        <div class="countdown-unit"><strong id="countdown-minutes">00</strong><span>minutos</span></div>
-                        <div class="countdown-unit"><strong id="countdown-seconds">00</strong><span>segundos</span></div>
-                    </div>
-                    <p class="live-status" id="live-status">Martes 15 de diciembre · 18:30 h</p>
-                </div>
-                <mux-player id="live-player" playback-id="LNRUGbgliNpiaJzOIWLIPn801PFMxBFHNKMtvhdvJsms"
-                    metadata-video-title="Diseño de Entornos Virtuales — Próxima clase (TOXI VR)"
-                    stream-type="live" accent-color="#ffffff" controls playsinline hidden></mux-player>
-            </div>
-                <h2 id="free-sample-title">Diseño de Entornos Virtuales — Próxima clase</h2>
-        </section>
-        <div class="breadcrumb"><a href="/university">← Toxi University</a></div>
-        <header>
-            <div class="logo-container"><img src="/university-logo.png" onerror="this.src='/toxi-logo-white.png'"
-                    alt="TOXI University" class="logo-img"></div>
-            <h1>Diseño de Entornos Virtuales<span>TOXI VR</span></h1>
-            <p>Una exploración integral de la percepción, la tecnología y el diseño de experiencias inmersivas.</p>
-
-        </header>
-        <div class="instructor-card">
-            <h2>Equipo TOXI VR</h2>
-            <p>Curso dictado por</p>
-            <div class="team">
-                <span class="tag">Dolores Casares</span><span class="tag">Nacho Michalowicz</span><span
-                    class="tag">Fermín Delía</span><span class="tag">Juan Manuel Cafferata</span><span
-                    class="tag">Julián Toninello</span>
-            </div>
-        </div>
-        <div class="course-material">
-            <div class="course-books" aria-label="Material del curso">
-                <img src="/images/tapa diseño de entornos virtuales.jpeg"
-                    alt="Tapa del libro Diseño de Entornos Virtuales">
-                <img src="/images/libro diseño de entornos virtuales.jpeg" alt="Libro Diseño de Entornos Virtuales">
-            </div>
-            <p class="course-material-caption">Diseño de Entornos Virtuales · Rory Stuart · 1996</p>
-        </div>
-        <section class="syllabus-section" aria-labelledby="syllabus-title">
-            <h2 id="syllabus-title" class="syllabus-title">Plan de estudios</h2>
-            <div class="timeline">
-                <details class="syllabus-part">
-                    <summary>Parte 1 · Definición de los requisitos</summary>
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-content"><span class="chapter">Parte 1 · Capítulo 1</span>
-                                <h3>Definición de los requisitos</h3>
-                                <ul class="topics">
-                                    <li>El usuario: perfiles, aptitudes y discapacidades</li>
-                                    <li>Usuarios únicos, múltiples, remotos y cercanos</li>
-                                    <li>Definición de la tarea</li>
-                                    <li>Categorías de aplicaciones de EV</li>
-                                    <li>El entorno físico, laboral y social</li>
-                                    <li>Preguntas</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-content"><span class="chapter">Parte 1 · Capítulo 2</span>
-                                <h3>Capacidades y rendimiento humano</h3>
-                                <ul class="topics">
-                                    <li>Percepción visual, profundidad, campo de visión y resolución</li>
-                                    <li>Color, brillo, contraste y rendimiento visual</li>
-                                    <li>Percepción auditiva y localización espacial</li>
-                                    <li>Percepción háptica, fuerza y cinestesia</li>
-                                    <li>Percepción olfativa y sentido vestibular</li>
-                                    <li>Capacidades motoras e interacciones sensoriales</li>
-                                    <li>Adaptación sensorial, cognición y afecto</li>
-                                    <li>Rendimiento recomendado de visualización y control</li>
-                                    <li>Preguntas</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-content"><span class="chapter">Parte 1 · Capítulo 3</span>
-                                <h3>Requisitos para las aplicaciones de EV</h3>
-                                <ul class="topics">
-                                    <li>Sociabilidad, conectividad y veracidad</li>
-                                    <li>Inmersión, compromiso, presencia y realidad mixta</li>
-                                    <li>Resolución, reconfigurabilidad y capacidad de respuesta</li>
-                                    <li>Estabilidad, robustez y punto de vista</li>
-                                    <li>Representación del usuario y registro</li>
-                                    <li>Ancho de banda e integración multisensorial</li>
-                                    <li>Interactividad, navegación y física virtual</li>
-                                    <li>Autonomía, locus de control y personalización</li>
-                                    <li>Seguridad, salud, higiene y conciencia del entorno</li>
-                                    <li>Costo, tamaño, peso y requisitos específicos</li>
-                                    <li>Preguntas</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </details>
-                <details class="syllabus-part">
-                    <summary>Parte 2 · Diseño del sistema</summary>
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-content"><span class="chapter">Parte 2 · Capítulo 4</span>
-                                <h3>Tecnologías de entrada</h3>
-                                <ul class="topics">
-                                    <li>Seguimiento de posición: activo, pasivo, inside-out y outside-in</li>
-                                    <li>Guantes y trajes instrumentados</li>
-                                    <li>Entrada de locomoción y VACTORs</li>
-                                    <li>Seguimiento ocular y bioseñales</li>
-                                    <li>Dispositivos hápticos</li>
-                                    <li>Reconocimiento de gestos y seguimiento predictivo</li>
-                                    <li>Reconocimiento de voz e integración de tecnologías</li>
-                                    <li>Preguntas</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-content"><span class="chapter">Parte 2 · Capítulo 5</span>
-                                <h3>Tecnologías de salida</h3>
-                                <ul class="topics">
-                                    <li>Pantallas visuales y generación de imágenes</li>
-                                    <li>Fuentes de imágenes y sistemas ópticos</li>
-                                    <li>Dispositivos acústicos y localización auditiva</li>
-                                    <li>Superlocalización y tecnologías de audio</li>
-                                    <li>Retroalimentación de fuerza y táctil</li>
-                                    <li>Temperatura, olfato, locomoción e inercia</li>
-                                    <li>Preguntas</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-content"><span class="chapter">Parte 2 · Capítulo 6</span>
-                                <h3>Tecnologías computacionales y de apoyo</h3>
-                                <ul class="topics">
-                                    <li>Arquitectura, tiempo real y latencia</li>
-                                    <li>Sistemas monoprocesador y multiprocesador</li>
-                                    <li>Hardware, procesamiento, memoria, costo y durabilidad</li>
-                                    <li>Sistemas operativos e interrupciones</li>
-                                    <li>Base de datos del mundo virtual</li>
-                                    <li>Toolkits, controladores y simulación</li>
-                                    <li>Modelado, multiplataforma y redes</li>
-                                    <li>Sistemas expertos</li>
-                                    <li>Preguntas</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-content"><span class="chapter">Parte 2 · Capítulo 7</span>
-                                <h3>Objetos, comportamientos e interacciones</h3>
-                                <ul class="topics">
-                                    <li>Objetos y comportamientos</li>
-                                    <li>Movimiento, selección y manipulación</li>
-                                    <li>Escalado</li>
-                                    <li>Menús y widgets virtuales</li>
-                                    <li>Propiedades del objeto y del mundo</li>
-                                    <li>Creación de objetos</li>
-                                    <li>Preguntas</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-content"><span class="chapter">Parte 2 · Capítulo 8</span>
-                                <h3>Compensaciones de diseño</h3>
-                                <ul class="topics">
-                                    <li>EV de propósito general y específico</li>
-                                    <li>Incomodidad y elección de sabores</li>
-                                    <li>Personalización individual</li>
-                                    <li>Respuesta, imagen y complejidad del mundo</li>
-                                    <li>Recursos compartidos y ancho de banda</li>
-                                    <li>Optimización y compatibilidad multiplataforma</li>
-                                    <li>Visores, seguimiento y dispositivos acústicos</li>
-                                    <li>Dispositivos físicos y virtuales</li>
-                                    <li>Preguntas</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </details>
-                <details class="syllabus-part">
-                    <summary>Parte 3 · Evaluación del sistema</summary>
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-content"><span class="chapter">Parte 3 · Capítulo 9</span>
-                                <h3>Rendimiento del sistema</h3>
-                                <ul class="topics">
-                                    <li>Latencia total y tasa de actualización</li>
-                                    <li>Sincronización espacial y temporal</li>
-                                    <li>Robustez y tolerancia a fallos</li>
-                                    <li>Registro y volumen de trabajo</li>
-                                    <li>Preguntas</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-content"><span class="chapter">Parte 3 · Capítulo 10</span>
-                                <h3>Usabilidad</h3>
-                                <ul class="topics">
-                                    <li>Procesos de evaluación y análisis de video</li>
-                                    <li>Recopilación automática de datos</li>
-                                    <li>Pensamiento en voz alta, cuestionarios y entrevistas</li>
-                                    <li>Monitoreo fisiológico</li>
-                                    <li>Finalización, errores y tiempo de tarea</li>
-                                    <li>Aprendizaje, carga de trabajo y experiencia</li>
-                                    <li>Novatos, expertos, cibermareo y secuelas</li>
-                                    <li>Preguntas</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-content"><span class="chapter">Parte 3 · Capítulo 11</span>
-                                <h3>Valor para la tarea y la aplicación</h3>
-                                <ul class="topics">
-                                    <li>Rendimiento en línea</li>
-                                    <li>Entrenamiento y ensayo fuera de línea</li>
-                                    <li>Comprensión, aprendizaje y conocimientos</li>
-                                    <li>Diseño en línea</li>
-                                    <li>Entretenimiento y comunicación</li>
-                                    <li>Investigación de capacidades perceptivo-motoras</li>
-                                    <li>Preguntas</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-content"><span class="chapter">Parte 3 · Capítulo 12</span>
-                                <h3>Uso de los resultados de la evaluación</h3>
-                                <ul class="topics">
-                                    <li>Rendimiento del sistema</li>
-                                    <li>Usabilidad</li>
-                                    <li>Valor para la tarea y la aplicación</li>
-                                    <li>Preguntas</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-content"><span class="chapter">Parte 3 · Capítulo 13</span>
-                                <h3>Conclusión</h3>
-                                <ul class="topics">
-                                    <li>El proceso de diseño</li>
-                                    <li>El equipo de diseño</li>
-                                    <li>Herramientas y tecnología de implementación</li>
-                                    <li>Futura investigación y desarrollo</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </details>
-            </div>
-
-        </section>
-
-        <section class="free-sample" aria-labelledby="prototype-class-title">
-            <p class="free-sample-label">Clase prototipo</p>
-            <h2 id="prototype-class-title">Paradigma de modelado modular — Laberinto en VR</h2>
-            <p style="color:rgba(255,255,255,.65);font-weight:300;line-height:1.5;margin:0 0 1.25rem;">Primera clase
-                prototipo a cargo de Nacho Michalowicz: aprendemos el paradigma de modelado modular, construimos un
-                laberinto y lo visualizamos puesto el casco de VR.</p>
-            <mux-player playback-id="3BVE8OnOdAC02iUpm00HshLkRWnR4cQ7kFSaUEQoXR1IM" thumbnail-time="2141"
-                metadata-video-title="Paradigma de modelado modular — Laberinto en VR (TOXI VR)" accent-color="#ffffff"
-                controls playsinline></mux-player>
-        </section>
-
-        <section class="free-sample" aria-labelledby="practical-class-title">
-            <p class="free-sample-label">Clase práctica en vivo · Parte <span id="practical-part-num">1</span> de 3
-            </p>
-            <h2 id="practical-class-title">Introducción al modelado — Nacho Michalowicz</h2>
-            <p style="color:rgba(255,255,255,.65);font-weight:300;line-height:1.5;margin:0 0 1.25rem;">Primera clase
-                práctica en vivo: introducción al modelado con Blender y Unity, a cargo de Nacho Michalowicz.</p>
-            <mux-player id="practical-player" playback-id="e9kTmIKu4eAQkWbw7Y00MhMWAesefg9b7XuQPfHdGwYc"
-                thumbnail-time="800" metadata-video-title="Introducción al modelado — Parte 1 (TOXI VR)"
-                accent-color="#ffffff" controls playsinline></mux-player>
-        </section>
-
-        <section class="free-sample" aria-labelledby="props-class-title">
-            <p class="free-sample-label">Clase práctica · Props I · Parte <span id="props-part-num">1</span> de 2
-            </p>
-            <h2 id="props-class-title">Introducción al modelado de props I — Nacho Michalowicz</h2>
-            <p style="color:rgba(255,255,255,.65);font-weight:300;line-height:1.5;margin:0 0 1.25rem;">Clase práctica
-                sobre introducción al modelado de props, a cargo de Nacho Michalowicz.</p>
-            <mux-player id="props-player" playback-id="fKc8AjRvu4tkLDpQJnDgl00wGInHCZfPI7xKKSmLv7fI"
-                metadata-video-title="Introducción al modelado de props I con Nacho Michalowicz 01 (TOXI VR)"
-                accent-color="#ffffff" controls playsinline></mux-player>
-        </section>
-
-        <section class="free-sample" aria-labelledby="texturing-class-title">
-            <p class="free-sample-label">Clase práctica en vivo · Parte <span id="texturing-part-num">1</span> de 5
-            </p>
-            <h2 id="texturing-class-title">Introducción al texturizado y ensamblado — Nacho Michalowicz</h2>
-            <p style="color:rgba(255,255,255,.65);font-weight:300;line-height:1.5;margin:0 0 1.25rem;">Segunda clase
-                práctica en vivo: introducción al texturizado y ensamblado de modelos en Blender, a cargo de Nacho
-                Michalowicz.</p>
-            <mux-player id="texturing-player" playback-id="GMKwIO6JSZrspQvXnhuZNqVrP01TR00PL4aMWNMRoAHFg"
-                start-time="275" metadata-video-title="Introducción al texturizado y ensamblado — Parte 1 (TOXI VR)"
-                accent-color="#ffffff" controls playsinline></mux-player>
-            <div class="reference-links" style="margin-top:1.5rem;">
-                <h3 style="font-weight:bold;font-size:1rem;margin:0 0 .5rem;">Links de referencia usados en la clase</h3>
-                <p style="color:rgba(255,255,255,.65);font-weight:300;margin:0 0 .35rem;">Inspo · Ian Hubert</p>
-                <ul class="topics" style="margin:0 0 1rem;">
-                    <li><a href="https://www.youtube.com/watch?v=vTADG1omjVY" target="_blank" rel="noopener">https://www.youtube.com/watch?v=vTADG1omjVY</a></li>
-                    <li><a href="https://www.youtube.com/watch?v=v_ikG-u_6r0" target="_blank" rel="noopener">https://www.youtube.com/watch?v=v_ikG-u_6r0</a></li>
-                    <li><a href="https://www.youtube.com/watch?v=t_c58ryJ-Sw" target="_blank" rel="noopener">https://www.youtube.com/watch?v=t_c58ryJ-Sw</a></li>
-                    <li><a href="https://www.youtube.com/watch?v=whPWKecazgM" target="_blank" rel="noopener">https://www.youtube.com/watch?v=whPWKecazgM</a></li>
-                </ul>
-                <p style="color:rgba(255,255,255,.65);font-weight:300;margin:0 0 .35rem;">Tutoriales · Blender</p>
-                <ul class="topics" style="margin:0 0 1rem;">
-                    <li><a href="https://www.youtube.com/watch?v=QFXGCDrke8s" target="_blank" rel="noopener">https://www.youtube.com/watch?v=QFXGCDrke8s</a></li>
-                    <li><a href="https://www.youtube.com/watch?v=B2jGldyGquI" target="_blank" rel="noopener">https://www.youtube.com/watch?v=B2jGldyGquI</a></li>
-                </ul>
-                <p style="color:rgba(255,255,255,.65);font-weight:300;margin:0 0 .35rem;">Texturas</p>
-                <ul class="topics" style="margin:0;">
-                    <li><a href="https://polyhaven.com/textures" target="_blank" rel="noopener">PolyHaven</a></li>
-                    <li><a href="https://ambientcg.com/" target="_blank" rel="noopener">AmbientCG</a></li>
-                    <li><a href="https://www.textures.com/library" target="_blank" rel="noopener">Textures.com</a></li>
-                    <li><a href="https://www.sketchuptextureclub.com/" target="_blank" rel="noopener">SketchupTextureClub</a></li>
-                </ul>
-            </div>
-        </section>
-
-        <section class="free-sample" aria-labelledby="baking-class-title">
-            <p class="free-sample-label">Clase práctica en vivo</p>
-            <h2 id="baking-class-title">Optimización y bakeo de materiales — Nacho Michalowicz</h2>
-            <p style="color:rgba(255,255,255,.65);font-weight:300;line-height:1.5;margin:0 0 1.25rem;">Clase práctica
-                en vivo sobre optimización, iluminación precalculada y bakeo de materiales en objetos, a cargo de
-                Nacho Michalowicz.</p>
-            <div class="class-recording">
-                <iframe src="https://www.youtube-nocookie.com/embed/Qpf_GX6FqHk"
-                    title="Diseño de entornos virtuales: optimización e introducción al bakeo de materiales"
-                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-            </div>
-        </section>
-
-        <section class="free-sample" aria-labelledby="lighting-class-title">
-            <p class="free-sample-label">Clase práctica en vivo · Parte <span id="lighting-part-num">1</span> de 2
-            </p>
-            <h2 id="lighting-class-title">Iluminación en Unity — Nacho Michalowicz</h2>
-            <p style="color:rgba(255,255,255,.65);font-weight:300;line-height:1.5;margin:0 0 1.25rem;">Clases prácticas
-                sobre iluminación en Unity, con Nacho Michalowicz.</p>
-            <mux-player id="lighting-player" playback-id="QqLyTeWoopNADlwAYMezmMa02x991J0101JpseHs02WNwGA"
-                metadata-video-title="Iluminación en Unity I con Nacho Michalowicz (TOXI VR)"
-                accent-color="#ffffff" controls playsinline></mux-player>
-        </section>
-
-        <section class="free-sample" aria-labelledby="exteriors-class-title">
-            <p class="free-sample-label">Clase práctica en vivo</p>
-            <h2 id="exteriors-class-title">Introducción al modelado de exteriores: edificio parisino — Nacho
-                Michalowicz</h2>
-            <p style="color:rgba(255,255,255,.65);font-weight:300;line-height:1.5;margin:0 0 1.25rem;">Clase práctica
-                en vivo sobre modelado de exteriores: construcción de un edificio parisino, a cargo de Nacho
-                Michalowicz.</p>
-            <mux-player id="exteriors-player" playback-id="MLF3G00MaknCLvVY01QrLbvyy5AU01QNvD8zoRTTe6kR4c"
-                metadata-video-title="Introducción al modelado de exteriores: edificio parisino con Nacho Michalowicz (TOXI VR)"
-                accent-color="#ffffff" controls playsinline></mux-player>
-        </section>
-
-        <section class="free-sample" aria-labelledby="modular-street-class-title">
-            <p class="free-sample-label">Clase práctica en vivo</p>
-            <h2 id="modular-street-class-title">Modelado de exteriores: edificio parisino y calle modular I — Nacho
-                Michalowicz</h2>
-            <p style="color:rgba(255,255,255,.65);font-weight:300;line-height:1.5;margin:0 0 1.25rem;">Clase práctica
-                en vivo sobre modelado de exteriores: continuamos con el edificio parisino y armamos una calle
-                modular, a cargo de Nacho Michalowicz.</p>
-            <mux-player id="modular-street-player" playback-id="YbSeScIr2I7NY1bJrUogNRecZo8tZqXCnzxNwPJQGqA"
-                metadata-video-title="Modelado de exteriores: edificio parisino y calle modular con Nacho Michalowicz (TOXI VR)"
-                accent-color="#ffffff" controls playsinline></mux-player>
-        </section>
-
-        <section class="free-sample" aria-labelledby="modular-street-class-title">
-            <p class="free-sample-label">Clase práctica en vivo</p>
-            <h2 id="modular-street-class-title">Modelado de exteriores: edificio parisino y calle modular II — Nacho
-                Michalowicz</h2>
-            <p style="color:rgba(255,255,255,.65);font-weight:300;line-height:1.5;margin:0 0 1.25rem;">Hacemos otro edificio, y preview de un árbol, a cargo de Nacho Michalowicz.</p>
-            <mux-player id="modular-street-player" playback-id="aDEVkhCCP28l6ZG8d9AruqnBfdmBPCqaMlZA01vfWnyM"
-                metadata-video-title="Modelado de exteriores: edificio parisino y calle modular II con Nacho Michalowicz (TOXI VR)"
-                accent-color="#ffffff" controls playsinline></mux-player>
-        </section>
-
-                        <section class="free-sample" aria-labelledby="geometry-nodes-class-title">
-                            <p class="free-sample-label">Clase práctica en vivo</p>
-                            <h2 id="geometry-nodes-class-title">Introducción a los nodos de geometría — Nacho Michalowicz</h2>
-                            <p style="color:rgba(255,255,255,.65);font-weight:300;line-height:1.5;margin:0 0 1.25rem;">Clase práctica en vivo: introducción a los nodos de geometría, a cargo de Nacho Michalowicz.</p>
-                            <mux-player id="geometry-nodes-player" playback-id="o1YqWmOiy00PvMXWFJ2W65ThZNjesWBJMYIirOQ01agSk"
-                                metadata-video-title="Introducción a los nodos de geometría con Nacho Michalowicz (TOXI VR)"
-                                accent-color="#ffffff" controls playsinline></mux-player>
-                        </section>
-
-        <section class="free-sample" aria-labelledby="procedural-trees-class-title">
-            <p class="free-sample-label">Clase práctica en vivo</p>
-            <h2 id="procedural-trees-class-title">Generador de árboles procedural — Nacho Michalowicz</h2>
-            <p style="color:rgba(255,255,255,.65);font-weight:300;line-height:1.5;margin:0 0 1.25rem;">Clase práctica en vivo: armamos un generador de árboles procedural, a cargo de Nacho Michalowicz.</p>
-            <mux-player id="procedural-trees-player" playback-id="SXEeBitzDlCdMfNiG3crdF02I02FtNogSsl1K8kDGFbzo"
-                metadata-video-title="Generador de árboles procedural con Nacho Michalowicz (TOXI VR)"
-                accent-color="#ffffff" controls playsinline></mux-player>
-        </section>
-
-        <section class="free-sample" aria-labelledby="building-modules-1-title">
-            <p class="free-sample-label">Clase práctica en vivo</p>
-            <h2 id="building-modules-1-title">Terminamos los módulos de los edificios I — Nacho Michalowicz</h2>
-            <p style="color:rgba(255,255,255,.65);font-weight:300;line-height:1.5;margin:0 0 1.25rem;">Clase práctica en vivo: terminamos los módulos de los edificios, a cargo de Nacho Michalowicz.</p>
-            <mux-player id="building-modules-1-player" playback-id="OyAs00yyemffEIJaVEPLkVfK00d1SOfkjy6Slm13YdafI"
-                metadata-video-title="Terminamos los módulos de los edificios I con Nacho Michalowicz (TOXI VR)"
-                accent-color="#ffffff" controls playsinline></mux-player>
-        </section>
-
-        <section class="free-sample" aria-labelledby="building-modules-2-title">
-            <p class="free-sample-label">Clase práctica en vivo</p>
-            <h2 id="building-modules-2-title">Terminamos los módulos de los edificios II — Nacho Michalowicz</h2>
-            <p style="color:rgba(255,255,255,.65);font-weight:300;line-height:1.5;margin:0 0 1.25rem;">Clase práctica en vivo: terminamos los módulos de los edificios, a cargo de Nacho Michalowicz.</p>
-            <mux-player id="building-modules-2-player" playback-id="ouzHsvjCnOPYBCCabN00dtOae62EVvkhxwaMhpPiiODI"
-                metadata-video-title="Terminamos los módulos de los edificios II con Nacho Michalowicz (TOXI VR)"
-                accent-color="#ffffff" controls playsinline></mux-player>
-        </section>
-
-        <section class="free-sample" aria-labelledby="rising-1-title">
-            <p class="free-sample-label">Clase práctica en vivo</p>
-            <h2 id="rising-1-title">Empezamos a elevarnos I — Nacho Michalowicz</h2>
-            <p style="color:rgba(255,255,255,.65);font-weight:300;line-height:1.5;margin:0 0 1.25rem;">Clase práctica en vivo: armamos un puente modular, un sistema de partículas para simular nubes y empezamos una nave steampunk lowpoly, a cargo de Nacho Michalowicz.</p>
-            <mux-player id="rising-1-player" playback-id="t02e8FfE6RuAUUvDvp008rvGrBDOgovhc68I02fTlgIZpU"
-                metadata-video-title="Empezamos a elevarnos I con Nacho Michalowicz (TOXI VR)"
-                accent-color="#ffffff" controls playsinline></mux-player>
-        </section>
-
-        <section class="free-sample" aria-labelledby="rising-2-title">
-            <p class="free-sample-label">Clase práctica en vivo</p>
-            <h2 id="rising-2-title">Empezamos a elevarnos II — Nacho Michalowicz</h2>
-            <p style="color:rgba(255,255,255,.65);font-weight:300;line-height:1.5;margin:0 0 1.25rem;">Clase práctica en vivo: continuamos con el puente modular, las nubes y la nave steampunk lowpoly, a cargo de Nacho Michalowicz.</p>
-            <mux-player id="rising-2-player" playback-id="6qXbflxj3ol7Li004VRClZIE9EHDkA8MqvrStjGr8i02s"
-                metadata-video-title="Empezamos a elevarnos II con Nacho Michalowicz (TOXI VR)"
-                accent-color="#ffffff" controls playsinline></mux-player>
-        </section>
-
-                        <footer>
-            <div class="location"><span>📍</span> Rodríguez Peña 158, Buenos Aires</div>
-            <div style="margin-top:3rem;opacity:.3;font-size:.8rem;">© 2026 TOXI Media</div>
-        </footer>
+    <div class="head">
+        <p class="brand"><a href="/university">Toxi University</a></p>
+        <p class="addr">Rodríguez Peña 158<br>Buenos Aires</p>
     </div>
-    <div class="signup-fixed-bar">
-        <form id="signup-form" class="signup-container"><input type="email" name="email" class="email-input"
-                placeholder="Tu email para venir presencial" aria-label="Tu email para venir presencial"
-                required><button type="submit" class="cta-button" style="color: black;">QUIERO VENIR PRESENCIAL</button>
+    <hr>
+
+    <div class="wrap">
+        <h1>Diseño de Entornos Virtuales</h1>
+        <p class="sub">Equipo TOXI VR</p>
+        <p>Percepción, tecnología e interacción para diseñar y evaluar experiencias inmersivas. Dictan: Dolores Casares, Nacho Michalowicz, Fermín Delía, Juan Manuel Cafferata y Julián Toninello.</p>
+        <p>Libro del curso: <i>Diseño de Entornos Virtuales</i>, Rory Stuart, 1996.</p>
+        <p>
+            <img class="cover" src="/images/tapa diseño de entornos virtuales.jpeg" alt="Tapa del libro Diseño de Entornos Virtuales" width="160">
+            <img class="cover" src="/images/libro diseño de entornos virtuales.jpeg" alt="Libro Diseño de Entornos Virtuales" width="160">
+        </p>
+
+        <h2 id="free-sample-title">Próxima clase</h2>
+        <div class="video">
+            <div id="live-countdown" aria-live="polite">
+                <p>Comienza en <b><span id="countdown-days">00</span></b> días, <b><span id="countdown-hours">00</span></b> horas, <b><span id="countdown-minutes">00</span></b> minutos, <b><span id="countdown-seconds">00</span></b> segundos.</p>
+                <p id="live-status">Martes 15 de diciembre · 18:30 h</p>
+            </div>
+            <mux-player id="live-player" playback-id="LNRUGbgliNpiaJzOIWLIPn801PFMxBFHNKMtvhdvJsms" metadata-video-title="Diseño de Entornos Virtuales — Próxima clase (TOXI VR)" stream-type="live" accent-color="#000080" controls playsinline hidden></mux-player>
+        </div>
+
+        <h2>Venir presencial</h2>
+        <form id="signup-form">
+            <input type="email" name="email" placeholder="Tu email" aria-label="Tu email para venir presencial" required>
+            <button type="submit">Quiero venir presencial</button>
         </form>
         <div id="form-message"></div>
+
+        <h2 id="syllabus-title">Plan de estudios</h2>
+        <details>
+            <summary>Parte 1 · Definición de los requisitos</summary>
+            <h3>Capítulo 1 · Definición de los requisitos</h3>
+            <ul>
+                <li>El usuario: perfiles, aptitudes y discapacidades</li>
+                <li>Usuarios únicos, múltiples, remotos y cercanos</li>
+                <li>Definición de la tarea</li>
+                <li>Categorías de aplicaciones de EV</li>
+                <li>El entorno físico, laboral y social</li>
+                <li>Preguntas</li>
+            </ul>
+            <h3>Capítulo 2 · Capacidades y rendimiento humano</h3>
+            <ul>
+                <li>Percepción visual, profundidad, campo de visión y resolución</li>
+                <li>Color, brillo, contraste y rendimiento visual</li>
+                <li>Percepción auditiva y localización espacial</li>
+                <li>Percepción háptica, fuerza y cinestesia</li>
+                <li>Percepción olfativa y sentido vestibular</li>
+                <li>Capacidades motoras e interacciones sensoriales</li>
+                <li>Adaptación sensorial, cognición y afecto</li>
+                <li>Rendimiento recomendado de visualización y control</li>
+                <li>Preguntas</li>
+            </ul>
+            <h3>Capítulo 3 · Requisitos para las aplicaciones de EV</h3>
+            <ul>
+                <li>Sociabilidad, conectividad y veracidad</li>
+                <li>Inmersión, compromiso, presencia y realidad mixta</li>
+                <li>Resolución, reconfigurabilidad y capacidad de respuesta</li>
+                <li>Estabilidad, robustez y punto de vista</li>
+                <li>Representación del usuario y registro</li>
+                <li>Ancho de banda e integración multisensorial</li>
+                <li>Interactividad, navegación y física virtual</li>
+                <li>Autonomía, locus de control y personalización</li>
+                <li>Seguridad, salud, higiene y conciencia del entorno</li>
+                <li>Costo, tamaño, peso y requisitos específicos</li>
+                <li>Preguntas</li>
+            </ul>
+        </details>
+        <details>
+            <summary>Parte 2 · Diseño del sistema</summary>
+            <h3>Capítulo 4 · Tecnologías de entrada</h3>
+            <ul>
+                <li>Seguimiento de posición: activo, pasivo, inside-out y outside-in</li>
+                <li>Guantes y trajes instrumentados</li>
+                <li>Entrada de locomoción y VACTORs</li>
+                <li>Seguimiento ocular y bioseñales</li>
+                <li>Dispositivos hápticos</li>
+                <li>Reconocimiento de gestos y seguimiento predictivo</li>
+                <li>Reconocimiento de voz e integración de tecnologías</li>
+                <li>Preguntas</li>
+            </ul>
+            <h3>Capítulo 5 · Tecnologías de salida</h3>
+            <ul>
+                <li>Pantallas visuales y generación de imágenes</li>
+                <li>Fuentes de imágenes y sistemas ópticos</li>
+                <li>Dispositivos acústicos y localización auditiva</li>
+                <li>Superlocalización y tecnologías de audio</li>
+                <li>Retroalimentación de fuerza y táctil</li>
+                <li>Temperatura, olfato, locomoción e inercia</li>
+                <li>Preguntas</li>
+            </ul>
+            <h3>Capítulo 6 · Tecnologías computacionales y de apoyo</h3>
+            <ul>
+                <li>Arquitectura, tiempo real y latencia</li>
+                <li>Sistemas monoprocesador y multiprocesador</li>
+                <li>Hardware, procesamiento, memoria, costo y durabilidad</li>
+                <li>Sistemas operativos e interrupciones</li>
+                <li>Base de datos del mundo virtual</li>
+                <li>Toolkits, controladores y simulación</li>
+                <li>Modelado, multiplataforma y redes</li>
+                <li>Sistemas expertos</li>
+                <li>Preguntas</li>
+            </ul>
+            <h3>Capítulo 7 · Objetos, comportamientos e interacciones</h3>
+            <ul>
+                <li>Objetos y comportamientos</li>
+                <li>Movimiento, selección y manipulación</li>
+                <li>Escalado</li>
+                <li>Menús y widgets virtuales</li>
+                <li>Propiedades del objeto y del mundo</li>
+                <li>Creación de objetos</li>
+                <li>Preguntas</li>
+            </ul>
+            <h3>Capítulo 8 · Compensaciones de diseño</h3>
+            <ul>
+                <li>EV de propósito general y específico</li>
+                <li>Incomodidad y elección de sabores</li>
+                <li>Personalización individual</li>
+                <li>Respuesta, imagen y complejidad del mundo</li>
+                <li>Recursos compartidos y ancho de banda</li>
+                <li>Optimización y compatibilidad multiplataforma</li>
+                <li>Visores, seguimiento y dispositivos acústicos</li>
+                <li>Dispositivos físicos y virtuales</li>
+                <li>Preguntas</li>
+            </ul>
+        </details>
+        <details>
+            <summary>Parte 3 · Evaluación del sistema</summary>
+            <h3>Capítulo 9 · Rendimiento del sistema</h3>
+            <ul>
+                <li>Latencia total y tasa de actualización</li>
+                <li>Sincronización espacial y temporal</li>
+                <li>Robustez y tolerancia a fallos</li>
+                <li>Registro y volumen de trabajo</li>
+                <li>Preguntas</li>
+            </ul>
+            <h3>Capítulo 10 · Usabilidad</h3>
+            <ul>
+                <li>Procesos de evaluación y análisis de video</li>
+                <li>Recopilación automática de datos</li>
+                <li>Pensamiento en voz alta, cuestionarios y entrevistas</li>
+                <li>Monitoreo fisiológico</li>
+                <li>Finalización, errores y tiempo de tarea</li>
+                <li>Aprendizaje, carga de trabajo y experiencia</li>
+                <li>Novatos, expertos, cibermareo y secuelas</li>
+                <li>Preguntas</li>
+            </ul>
+            <h3>Capítulo 11 · Valor para la tarea y la aplicación</h3>
+            <ul>
+                <li>Rendimiento en línea</li>
+                <li>Entrenamiento y ensayo fuera de línea</li>
+                <li>Comprensión, aprendizaje y conocimientos</li>
+                <li>Diseño en línea</li>
+                <li>Entretenimiento y comunicación</li>
+                <li>Investigación de capacidades perceptivo-motoras</li>
+                <li>Preguntas</li>
+            </ul>
+            <h3>Capítulo 12 · Uso de los resultados de la evaluación</h3>
+            <ul>
+                <li>Rendimiento del sistema</li>
+                <li>Usabilidad</li>
+                <li>Valor para la tarea y la aplicación</li>
+                <li>Preguntas</li>
+            </ul>
+            <h3>Capítulo 13 · Conclusión</h3>
+            <ul>
+                <li>El proceso de diseño</li>
+                <li>El equipo de diseño</li>
+                <li>Herramientas y tecnología de implementación</li>
+                <li>Futura investigación y desarrollo</li>
+            </ul>
+        </details>
+
+        <h2>Clases grabadas</h2>
+        <p>Todas a cargo de Nacho Michalowicz.</p>
+        <ul class="list one">
+            <li><a href="#prototype-class-title">Paradigma de modelado modular: laberinto en VR</a> <span class="upd">Clase prototipo</span></li>
+            <li><a href="#practical-class-title">Introducción al modelado</a> <span class="upd">Práctica en vivo, 3 partes</span></li>
+            <li><a href="#props-class-title">Introducción al modelado de props I</a> <span class="upd">Práctica, 2 partes</span></li>
+            <li><a href="#texturing-class-title">Introducción al texturizado y ensamblado</a> <span class="upd">Práctica en vivo, 5 partes</span></li>
+            <li><a href="#baking-class-title">Optimización y bakeo de materiales</a> <span class="upd">Práctica en vivo</span></li>
+            <li><a href="#lighting-class-title">Iluminación en Unity</a> <span class="upd">Práctica en vivo, 2 partes</span></li>
+            <li><a href="#exteriors-class-title">Introducción al modelado de exteriores: edificio parisino</a> <span class="upd">Práctica en vivo</span></li>
+            <li><a href="#modular-street-1-title">Edificio parisino y calle modular I</a> <span class="upd">Práctica en vivo</span></li>
+            <li><a href="#modular-street-2-title">Edificio parisino y calle modular II</a> <span class="upd">Práctica en vivo</span></li>
+            <li><a href="#geometry-nodes-class-title">Introducción a los nodos de geometría</a> <span class="upd">Práctica en vivo</span></li>
+            <li><a href="#procedural-trees-class-title">Generador de árboles procedural</a> <span class="upd">Práctica en vivo</span></li>
+            <li><a href="#building-modules-1-title">Terminamos los módulos de los edificios I</a> <span class="upd">Práctica en vivo</span></li>
+            <li><a href="#building-modules-2-title">Terminamos los módulos de los edificios II</a> <span class="upd">Práctica en vivo</span></li>
+            <li><a href="#rising-1-title">Empezamos a elevarnos I</a> <span class="upd">Práctica en vivo</span></li>
+            <li><a href="#rising-2-title">Empezamos a elevarnos II</a> <span class="upd">Práctica en vivo</span></li>
+        </ul>
+
+        <h3 id="prototype-class-title">Paradigma de modelado modular: laberinto en VR</h3>
+        <p>Primera clase prototipo: el paradigma de modelado modular, un laberinto y su recorrido con casco de VR.</p>
+        <mux-player playback-id="3BVE8OnOdAC02iUpm00HshLkRWnR4cQ7kFSaUEQoXR1IM" thumbnail-time="2141" metadata-video-title="Paradigma de modelado modular — Laberinto en VR (TOXI VR)" accent-color="#000080" controls playsinline></mux-player>
+
+        <h3 id="practical-class-title">Introducción al modelado</h3>
+        <p>Primera clase práctica en vivo: modelado con Blender y Unity. <span class="upd">Parte <span id="practical-part-num">1</span> de 3</span></p>
+        <mux-player id="practical-player" playback-id="e9kTmIKu4eAQkWbw7Y00MhMWAesefg9b7XuQPfHdGwYc" thumbnail-time="800" metadata-video-title="Introducción al modelado — Parte 1 (TOXI VR)" accent-color="#000080" controls playsinline></mux-player>
+
+        <h3 id="props-class-title">Introducción al modelado de props I</h3>
+        <p>Clase práctica sobre modelado de props. <span class="upd">Parte <span id="props-part-num">1</span> de 2</span></p>
+        <mux-player id="props-player" playback-id="fKc8AjRvu4tkLDpQJnDgl00wGInHCZfPI7xKKSmLv7fI" metadata-video-title="Introducción al modelado de props I con Nacho Michalowicz 01 (TOXI VR)" accent-color="#000080" controls playsinline></mux-player>
+
+        <h3 id="texturing-class-title">Introducción al texturizado y ensamblado</h3>
+        <p>Segunda clase práctica en vivo: texturizado y ensamblado de modelos en Blender. <span class="upd">Parte <span id="texturing-part-num">1</span> de 5</span></p>
+        <mux-player id="texturing-player" playback-id="GMKwIO6JSZrspQvXnhuZNqVrP01TR00PL4aMWNMRoAHFg" start-time="275" metadata-video-title="Introducción al texturizado y ensamblado — Parte 1 (TOXI VR)" accent-color="#000080" controls playsinline></mux-player>
+        <p><b>Links de referencia usados en la clase</b></p>
+        <p>Inspo · Ian Hubert</p>
+        <ul>
+            <li><a href="https://www.youtube.com/watch?v=vTADG1omjVY" target="_blank" rel="noopener">https://www.youtube.com/watch?v=vTADG1omjVY</a></li>
+            <li><a href="https://www.youtube.com/watch?v=v_ikG-u_6r0" target="_blank" rel="noopener">https://www.youtube.com/watch?v=v_ikG-u_6r0</a></li>
+            <li><a href="https://www.youtube.com/watch?v=t_c58ryJ-Sw" target="_blank" rel="noopener">https://www.youtube.com/watch?v=t_c58ryJ-Sw</a></li>
+            <li><a href="https://www.youtube.com/watch?v=whPWKecazgM" target="_blank" rel="noopener">https://www.youtube.com/watch?v=whPWKecazgM</a></li>
+        </ul>
+        <p>Tutoriales · Blender</p>
+        <ul>
+            <li><a href="https://www.youtube.com/watch?v=QFXGCDrke8s" target="_blank" rel="noopener">https://www.youtube.com/watch?v=QFXGCDrke8s</a></li>
+            <li><a href="https://www.youtube.com/watch?v=B2jGldyGquI" target="_blank" rel="noopener">https://www.youtube.com/watch?v=B2jGldyGquI</a></li>
+        </ul>
+        <p>Texturas</p>
+        <ul>
+            <li><a href="https://polyhaven.com/textures" target="_blank" rel="noopener">PolyHaven</a></li>
+            <li><a href="https://ambientcg.com/" target="_blank" rel="noopener">AmbientCG</a></li>
+            <li><a href="https://www.textures.com/library" target="_blank" rel="noopener">Textures.com</a></li>
+            <li><a href="https://www.sketchuptextureclub.com/" target="_blank" rel="noopener">SketchupTextureClub</a></li>
+        </ul>
+
+        <h3 id="baking-class-title">Optimización y bakeo de materiales</h3>
+        <p>Clase práctica en vivo: optimización, iluminación precalculada y bakeo de materiales.</p>
+        <iframe src="https://www.youtube-nocookie.com/embed/Qpf_GX6FqHk" title="Diseño de entornos virtuales: optimización e introducción al bakeo de materiales" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+        <h3 id="lighting-class-title">Iluminación en Unity</h3>
+        <p>Clases prácticas sobre iluminación en Unity. <span class="upd">Parte <span id="lighting-part-num">1</span> de 2</span></p>
+        <mux-player id="lighting-player" playback-id="QqLyTeWoopNADlwAYMezmMa02x991J0101JpseHs02WNwGA" metadata-video-title="Iluminación en Unity I con Nacho Michalowicz (TOXI VR)" accent-color="#000080" controls playsinline></mux-player>
+
+        <h3 id="exteriors-class-title">Introducción al modelado de exteriores: edificio parisino</h3>
+        <p>Clase práctica en vivo: construcción de un edificio parisino.</p>
+        <mux-player id="exteriors-player" playback-id="MLF3G00MaknCLvVY01QrLbvyy5AU01QNvD8zoRTTe6kR4c" metadata-video-title="Introducción al modelado de exteriores: edificio parisino con Nacho Michalowicz (TOXI VR)" accent-color="#000080" controls playsinline></mux-player>
+
+        <h3 id="modular-street-1-title">Modelado de exteriores: edificio parisino y calle modular I</h3>
+        <p>Clase práctica en vivo: continuamos con el edificio parisino y armamos una calle modular.</p>
+        <mux-player id="modular-street-1-player" playback-id="YbSeScIr2I7NY1bJrUogNRecZo8tZqXCnzxNwPJQGqA" metadata-video-title="Modelado de exteriores: edificio parisino y calle modular con Nacho Michalowicz (TOXI VR)" accent-color="#000080" controls playsinline></mux-player>
+
+        <h3 id="modular-street-2-title">Modelado de exteriores: edificio parisino y calle modular II</h3>
+        <p>Hacemos otro edificio y un preview de un árbol.</p>
+        <mux-player id="modular-street-2-player" playback-id="aDEVkhCCP28l6ZG8d9AruqnBfdmBPCqaMlZA01vfWnyM" metadata-video-title="Modelado de exteriores: edificio parisino y calle modular II con Nacho Michalowicz (TOXI VR)" accent-color="#000080" controls playsinline></mux-player>
+
+        <h3 id="geometry-nodes-class-title">Introducción a los nodos de geometría</h3>
+        <p>Clase práctica en vivo: introducción a los nodos de geometría.</p>
+        <mux-player id="geometry-nodes-player" playback-id="o1YqWmOiy00PvMXWFJ2W65ThZNjesWBJMYIirOQ01agSk" metadata-video-title="Introducción a los nodos de geometría con Nacho Michalowicz (TOXI VR)" accent-color="#000080" controls playsinline></mux-player>
+
+        <h3 id="procedural-trees-class-title">Generador de árboles procedural</h3>
+        <p>Clase práctica en vivo: armamos un generador de árboles procedural.</p>
+        <mux-player id="procedural-trees-player" playback-id="SXEeBitzDlCdMfNiG3crdF02I02FtNogSsl1K8kDGFbzo" metadata-video-title="Generador de árboles procedural con Nacho Michalowicz (TOXI VR)" accent-color="#000080" controls playsinline></mux-player>
+
+        <h3 id="building-modules-1-title">Terminamos los módulos de los edificios I</h3>
+        <p>Clase práctica en vivo: terminamos los módulos de los edificios.</p>
+        <mux-player id="building-modules-1-player" playback-id="OyAs00yyemffEIJaVEPLkVfK00d1SOfkjy6Slm13YdafI" metadata-video-title="Terminamos los módulos de los edificios I con Nacho Michalowicz (TOXI VR)" accent-color="#000080" controls playsinline></mux-player>
+
+        <h3 id="building-modules-2-title">Terminamos los módulos de los edificios II</h3>
+        <p>Clase práctica en vivo: terminamos los módulos de los edificios.</p>
+        <mux-player id="building-modules-2-player" playback-id="ouzHsvjCnOPYBCCabN00dtOae62EVvkhxwaMhpPiiODI" metadata-video-title="Terminamos los módulos de los edificios II con Nacho Michalowicz (TOXI VR)" accent-color="#000080" controls playsinline></mux-player>
+
+        <h3 id="rising-1-title">Empezamos a elevarnos I</h3>
+        <p>Clase práctica en vivo: puente modular, sistema de partículas para simular nubes y comienzo de una nave steampunk lowpoly.</p>
+        <mux-player id="rising-1-player" playback-id="t02e8FfE6RuAUUvDvp008rvGrBDOgovhc68I02fTlgIZpU" metadata-video-title="Empezamos a elevarnos I con Nacho Michalowicz (TOXI VR)" accent-color="#000080" controls playsinline></mux-player>
+
+        <h3 id="rising-2-title">Empezamos a elevarnos II</h3>
+        <p>Clase práctica en vivo: continuamos con el puente modular, las nubes y la nave steampunk lowpoly.</p>
+        <mux-player id="rising-2-player" playback-id="6qXbflxj3ol7Li004VRClZIE9EHDkA8MqvrStjGr8i02s" metadata-video-title="Empezamos a elevarnos II con Nacho Michalowicz (TOXI VR)" accent-color="#000080" controls playsinline></mux-player>
     </div>
-    <script type="module" src="../src/ui-scaling.js"></script>
+
+    <hr>
+    <div class="foot">
+        <p><a href="/university">← Toxi University</a></p>
+        <p>Copyright © 2026 <b>TOXI Media</b></p>
+    </div>
+
     <script type="module" src="../src/analytics.js"></script>
     <script>
-        document.body.style.opacity = 0;
-        window.addEventListener('load', () => { document.body.style.transition = 'opacity 1.5s ease'; document.body.style.opacity = 1; });
         const form = document.getElementById('signup-form');
         const messageDiv = document.getElementById('form-message');
         const submitBtn = form.querySelector('button');
+        const submitLabel = submitBtn.textContent;
         const livePlayer = document.getElementById('live-player');
         const liveCountdown = document.getElementById('live-countdown');
         const liveStatus = document.getElementById('live-status');
@@ -1258,20 +424,20 @@
             lightingPlayer.setAttribute('metadata-video-title', `Iluminación en Unity ${lightingIndex + 1 === 1 ? 'I' : 'II'} con Nacho Michalowicz (TOXI VR)`);
             lightingPlayer.play();
         });
+
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             const email = new FormData(form).get('email');
-            submitBtn.disabled = true; submitBtn.textContent = 'Enviando...'; submitBtn.style.opacity = '.7';
+            submitBtn.disabled = true; submitBtn.textContent = 'Enviando...';
             messageDiv.textContent = 'Procesando tu inscripción...'; messageDiv.className = 'loading-msg';
             try {
                 const response = await fetch('/api/subscribe-university', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, course: 'Diseño de Entornos Virtuales' }) });
                 const data = await response.json();
                 if (!response.ok) throw new Error(data.error || 'Error al enviar');
                 messageDiv.textContent = '¡Gracias! Te contactaremos pronto.'; messageDiv.className = 'success-msg'; form.reset(); submitBtn.textContent = '¡Enviado!';
-                setTimeout(() => { submitBtn.textContent = 'Inscribite Ahora'; submitBtn.disabled = false; submitBtn.style.opacity = '1'; }, 3000);
-            } catch (error) { console.error(error); messageDiv.textContent = 'Ocurrió un error. Por favor intentá de nuevo o escribinos por WhatsApp.'; messageDiv.className = 'error-msg'; submitBtn.textContent = 'Reintentar'; submitBtn.disabled = false; submitBtn.style.opacity = '1'; }
+                setTimeout(() => { submitBtn.textContent = submitLabel; submitBtn.disabled = false; }, 3000);
+            } catch (error) { console.error(error); messageDiv.textContent = 'Ocurrió un error. Por favor intentá de nuevo o escribinos por WhatsApp.'; messageDiv.className = 'error-msg'; submitBtn.textContent = 'Reintentar'; submitBtn.disabled = false; }
         });
     </script>
 </body>
-
 </html>
