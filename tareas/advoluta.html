@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vender el cuadro Advoluta – Tareas – TOXI Media</title>
+  <meta name="description" content="Encontrá un comprador para Advoluta y recibí el 20 % del precio de venta. Enviá tu resultado a TOXI Media." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/src/directorio.css" />
+</head>
+<body>
+<header class="site-sidebar">
+  <a class="brand" href="/">toxi media</a>
+  <p class="sidebar-note">colaborá con TOXI</p>
+  <nav aria-label="Sección tareas">
+    <h2>tareas</h2>
+    <ul>
+      <li><a href="/tareas/index.html">todas las tareas</a></li>
+      <li><a href="/tareas/advoluta" aria-current="page">vender Advoluta</a></li>
+      <li><a href="/tareas/mers">charla MERS</a></li>
+    </ul>
+  </nav>
+  <nav aria-label="TOXI Media">
+    <h2>en TOXI</h2>
+    <ul>
+      <li><a href="/">inicio</a></li>
+      <li><a href="/trabajos">trabajos</a></li>
+    </ul>
+  </nav>
+  <a class="post-link" href="#advoluta-form">enviar resultado</a>
+</header>
+<main>
+  <nav class="breadcrumbs" aria-label="Ubicación"><a href="/">toxi media</a><span aria-hidden="true">›</span><a href="/tareas/index.html">tareas</a><span aria-hidden="true">›</span><span>Advoluta · #1</span></nav>
+  <h1 id="advoluta-title">Vender el cuadro Advoluta</h1>
+  <p class="intro">Enviá el resultado. Revisamos cada entrega, continuamos la conversación por mail y pedimos los datos de pago. La paga se envía a los 7 días de la entrega.</p>
+
+  <section class="project" aria-labelledby="advoluta-title">
+    <p class="detail">Encontrá un comprador para <a class="inline" href="/advoluta">Advoluta</a>. El precio de lista de la obra es USD 5.400.</p>
+    <p class="pay">Paga: 20 % del precio de venta.</p>
+    <p class="rule">PROHIBIDO USAR IA para realizar esta tarea.</p>
+    <form id="advoluta-form" data-task-form data-project="advoluta">
+      <label for="email">Tu email</label>
+      <input id="email" name="email" type="email" maxlength="254" autocomplete="email" required />
+      <p class="hint">Te escribiremos a esta dirección para darte feedback y solicitar los datos de pago.</p>
+      <label for="result">Resultado</label>
+      <textarea id="result" name="result" maxlength="5000" required aria-describedby="result-hint"></textarea>
+      <p class="hint" id="result-hint">Contanos por escrito la información del comprador, el precio, cómo contactarlo y cualquier otro detalle relevante. Compartí los datos del comprador con su consentimiento.</p>
+      <div class="honeypot" aria-hidden="true">
+        <label for="website">Sitio web</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <button type="submit">Subir resultado</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+<aside class="info-sidebar" aria-labelledby="tarea-title">
+  <h2 id="tarea-title">en esta tarea</h2>
+  <ul>
+    <li><a href="#advoluta-title">condiciones</a></li>
+    <li><a href="#advoluta-form">enviar resultado</a></li>
+    <li><a href="/advoluta">ver la obra</a></li>
+  </ul>
+  <p>Las respuestas y los datos de pago se coordinan por mail.</p>
+</aside>
+<footer>© TOXI Media — toxi.media</footer>
+<script type="module" src="/src/tareas.js"></script>
+</body>
+</html>

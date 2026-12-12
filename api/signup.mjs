@@ -1,7 +1,7 @@
-// api/signup.js
 import nodemailer from 'nodemailer';
 import { randomBytes, randomInt } from 'node:crypto';
 import { Redis } from '@upstash/redis';
+import tareasHandler from '../lib/tareas.mjs';
 
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 90;
 
@@ -35,6 +35,10 @@ function getIp(req) {
 }
 
 export default async function handler(req, res) {
+  if (req.query?.kind === 'tareas') {
+    return tareasHandler(req, res);
+  }
+
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method Not Allowed' });
   }

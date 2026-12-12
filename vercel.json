@@ -42,6 +42,24 @@
       ]
     },
     {
+      "source": "/tareas/:slug([a-z0-9-]+)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/trabajos/:slug([a-z0-9-]+)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    {
       "source": "/university/:course([a-z0-9-]+)/:lesson([a-z0-9-]+)",
       "headers": [
         {
@@ -89,6 +107,16 @@
   ],
   "redirects": [
     {
+      "source": "/trabajos.html",
+      "destination": "/trabajos/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/tareas.html",
+      "destination": "/tareas/index.html",
+      "permanent": true
+    },
+    {
       "source": "/(.*)",
       "has": [
         {
@@ -111,6 +139,22 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/trabajos/:slug([a-z0-9-]+)",
+      "destination": "/trabajos/:slug.html"
+    },
+    {
+      "source": "/tareas",
+      "destination": "/tareas/index.html"
+    },
+    {
+      "source": "/tareas/:slug([a-z0-9-]+)",
+      "destination": "/tareas/:slug.html"
+    },
+    {
+      "source": "/api/tareas",
+      "destination": "/api/signup?kind=tareas"
+    },
     {
       "source": "/api/clip",
       "destination": "/api/most-viewed?clip=1"
@@ -141,7 +185,7 @@
     },
     {
       "source": "/trabajos",
-      "destination": "/trabajos.html"
+      "destination": "/trabajos/index.html"
     },
     {
       "source": "/games",

@@ -144,6 +144,24 @@ Entry en `projects.json`:
 |---|---|
 | Audion't | https://toxi.media/audiont |
 
+## Páginas de tareas
+
+`tareas/index.html` contiene la tabla de tareas y cada tarea tiene su propia página, como `tareas/advoluta.html` y `tareas/mers.html`, con sus instrucciones y formulario de entrega. Comparten estilos en `src/directorio.css` y el envío en `src/tareas.js`; el atributo `data-project` identifica la tarea. `/tareas` muestra la lista, `/tareas.html` redirige a ella y `/tareas/:slug` abre el detalle. Al agregar una tarea, incluir su página en las entradas de `vite.config.js`, enlazarla desde la tabla y registrar su identificador y asunto de email en `lib/tareas.mjs`.
+
+La PWA usa `base: '/'` para cargar el registro, el service worker y el manifiesto desde la raíz también en páginas anidadas.
+
+Las secciones de tareas y trabajos comparten un formato de directorio: fondo blanco, enlaces azules, barras grises y navegación lateral. Los cambios visuales se hacen en `src/directorio.css`, sin modificar el estilo del resto del sitio.
+
+## Páginas de trabajos
+
+`trabajos/index.html` contiene la tabla de puestos abiertos. Cada puesto tiene una página en `trabajos/`, accesible como `/trabajos/:slug`, con la descripción y las instrucciones de postulación por email. `/trabajos` muestra la lista y `/trabajos.html` redirige a ella. Al agregar un puesto, crear su página, enlazarla desde la tabla y añadirla a las entradas de `vite.config.js`.
+
+## Endpoint de pagos
+
+`api/create-preference.mjs` atiende `/api/create-preference`. Debe conservar la extensión `.mjs` porque importa la configuración compartida ESM de `src/credits-config.mjs`; con `.js`, Vercel puede convertir el import a `require()` y fallar con `ERR_REQUIRE_ESM` antes de responder JSON. Ejecutar `node --test test/create-preference.test.mjs` para verificar la carga y los flujos de checkout sin llamar a Mercado Pago.
+
+`/api/tareas` se reescribe a `/api/signup?kind=tareas`: `api/signup.mjs` delega en `lib/tareas.mjs` para mantener el despliegue dentro del límite de 12 funciones. Conservar `.mjs` también en signup por su import ESM. Ejecutar `node --test test/tareas.test.mjs` para probar esta integración sin enviar emails.
+
 ## Variables de entorno en Vercel
 
 Las variables se gestionan con la CLI de Vercel. **Importante:** nunca usar `echo` ni `Write-Output` para pasar el valor, ya que agregan un salto de línea que corrompe la clave. Usar siempre `node -e "process.stdout.write(...)"`:

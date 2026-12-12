@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vender una charla sobre MERS – Tareas – TOXI Media</title>
+  <meta name="description" content="Organizá una charla sobre el Modelo Extensivo Regenerativo Sintrópico con Alfredo Cafferata. Su fee es USD 400; el organizador define su ganancia." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/src/directorio.css" />
+</head>
+<body>
+<header class="site-sidebar">
+  <a class="brand" href="/">toxi media</a>
+  <p class="sidebar-note">colaborá con TOXI</p>
+  <nav aria-label="Sección tareas">
+    <h2>tareas</h2>
+    <ul>
+      <li><a href="/tareas/index.html">todas las tareas</a></li>
+      <li><a href="/tareas/advoluta">vender Advoluta</a></li>
+      <li><a href="/tareas/mers" aria-current="page">charla MERS</a></li>
+    </ul>
+  </nav>
+  <nav aria-label="TOXI Media">
+    <h2>en TOXI</h2>
+    <ul>
+      <li><a href="/">inicio</a></li>
+      <li><a href="/trabajos">trabajos</a></li>
+    </ul>
+  </nav>
+  <a class="post-link" href="#mers-form">enviar resultado</a>
+</header>
+<main>
+  <nav class="breadcrumbs" aria-label="Ubicación"><a href="/">toxi media</a><span aria-hidden="true">›</span><a href="/tareas/index.html">tareas</a><span aria-hidden="true">›</span><span>MERS · #2</span></nav>
+  <h1 id="mers-title">Vender una charla sobre MERS</h1>
+  <p class="intro">Una charla con Alfredo Cafferata sobre el Modelo Extensivo Regenerativo Sintrópico (MERS).</p>
+
+  <section class="project" aria-labelledby="mers-title">
+    <p class="detail"><strong>Objetivo: difundir el MERS.</strong> Encontrá interesados y organizá la venta de una charla con Alfredo Cafferata.</p>
+    <p class="pay">Fee de Alfredo: USD 400.</p>
+    <p class="detail">El organizador define cuánto cobrar por la charla. Una vez cubierto el fee de Alfredo, se queda con el excedente que quiera, sin tope fijado.</p>
+    <p class="detail">Enviá tu propuesta o resultado. Revisamos cada entrega y continuamos la conversación por mail.</p>
+    <form id="mers-form" data-task-form data-project="mers">
+      <label for="email">Tu email</label>
+      <input id="email" name="email" type="email" maxlength="254" autocomplete="email" required />
+      <p class="hint">Te escribiremos a esta dirección para continuar la conversación.</p>
+      <label for="result">Resultado</label>
+      <textarea id="result" name="result" maxlength="5000" required aria-describedby="result-hint"></textarea>
+      <p class="hint" id="result-hint">Contanos quién organiza la charla, tu propuesta y cómo contactar a los interesados. Incluí fecha y lugar si ya están definidos. Compartí datos de terceros solo con su consentimiento.</p>
+      <div class="honeypot" aria-hidden="true">
+        <label for="website">Sitio web</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <button type="submit">Subir resultado</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+<aside class="info-sidebar" aria-labelledby="tarea-title">
+  <h2 id="tarea-title">en esta tarea</h2>
+  <ul>
+    <li><a href="#mers-title">condiciones</a></li>
+    <li><a href="#mers-form">enviar resultado</a></li>
+    <li><a href="/tareas/index.html">todas las tareas</a></li>
+  </ul>
+  <p>Objetivo: difundir el MERS.</p>
+</aside>
+<footer>© TOXI Media — toxi.media</footer>
+<script type="module" src="/src/tareas.js"></script>
+</body>
+</html>
