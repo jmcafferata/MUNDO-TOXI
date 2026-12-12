@@ -49,18 +49,24 @@ async function createClip(req, res) {
     return res.status(404).json({ error: 'No se encontró el video en Mux' });
   }
 
+  const sourceAsset = await mux('GET', `/assets/${sourceAssetId}`);
+  const videoTitle = typeof sourceAsset.data?.meta?.title === 'string'
+    ? sourceAsset.data.meta.title.trim()
+    : '';
+
   const clip = await mux('POST', '/assets', {
     inputs: [{ url: `mux://assets/${sourceAssetId}`, start_time: start, end_time: end }],
     playback_policies: ['public'],
     video_quality: 'basic',
     static_renditions: [{ resolution: 'highest' }],
     passthrough: CLIP_TAG,
+    meta: { title: videoTitle ? `${videoTitle} - Recorte` : 'Recorte TOXI' },
   });
   if (!clip.ok) {
     console.error('Mux clip creation failed:', clip.status, clip.error);
     return res.status(502).json({ error: clip.error?.messages?.[0] || 'Mux no pudo crear el recorte' });
   }
-  return res.status(200).json({ assetId: clip.data.id });
+  return res.status(200).json({ assetId: clip.data.id, title: videoTitle });
 }
 
 async function clipStatus(assetId, res) {

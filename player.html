@@ -166,6 +166,16 @@
             return h ? `${h}:${mm}:${ss}` : `${Math.floor(t / 60)}:${ss}`;
         }
 
+        function clipFilename(title, start, end) {
+            const safeTitle = (title || '')
+                .replace(/[\u0000-\u001F<>:"/\\|?*]/g, '')
+                .replace(/[.\s]+$/g, '')
+                .trim()
+                .slice(0, 100);
+            const base = safeTitle || 'toxi-recorte';
+            return `${base} - ${clipTimeLabel(start)}-${clipTimeLabel(end)}.mp4`;
+        }
+
         function setClipPanel(open) {
             clipPanel.hidden = !open;
             if (open) clipIn.focus();
@@ -259,7 +269,7 @@
             clipDownload.disabled = true;
             try {
                 clipStatus.textContent = 'Creando recorte en Mux…';
-                const { assetId } = await clipRequest('POST', '/api/clip', key, { playbackId, start, end });
+                const { assetId, title } = await clipRequest('POST', '/api/clip', key, { playbackId, start, end });
 
                 let ready = null;
                 for (let attempt = 0; attempt < 200 && !ready; attempt++) {
@@ -272,7 +282,7 @@
                 if (!ready) throw new Error('El recorte tardó demasiado. Probá de nuevo.');
 
                 clipStatus.textContent = 'Descargando…';
-                const saved = await saveClip(ready.url, `toxi-recorte_${clipTimeLabel(start)}-${clipTimeLabel(end)}.mp4`);
+                const saved = await saveClip(ready.url, clipFilename(title, start, end));
                 if (saved) clipRequest('DELETE', `/api/clip?assetId=${assetId}`, key).catch(() => {});
                 clipStatus.textContent = saved ? 'Listo, recorte descargado.' : 'Se abrió el recorte en otra pestaña.';
             } catch (error) {
