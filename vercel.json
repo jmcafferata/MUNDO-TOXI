@@ -33,6 +33,15 @@
       ]
     },
     {
+      "source": "/tv/:slug*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    {
       "source": "/university/:slug([a-z0-9-]+)",
       "headers": [
         {
@@ -254,6 +263,18 @@
     {
       "source": "/tv",
       "destination": "/tv.html"
+    },
+    {
+      "source": "/tv/feliz-año-toxi",
+      "destination": "/feliz-ano-toxi.html"
+    },
+    {
+      "source": "/tv/feliz-a%C3%B1o-toxi",
+      "destination": "/feliz-ano-toxi.html"
+    },
+    {
+      "source": "/tv/feliz-ano-toxi",
+      "destination": "/feliz-ano-toxi.html"
     },
     {
       "source": "/content",

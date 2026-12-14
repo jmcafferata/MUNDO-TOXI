@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <base href="/" />
+    <title>FELIZ AÑO TOXI</title>
+    <meta property="og:title" content="FELIZ AÑO TOXI" />
+    <meta property="og:description" content="Transmisión de fin de año de TOXI Media. 31/12 a las 20:00." />
+    <meta property="og:image" content="https://toxi.media/toxi-media-og.jpg" />
+    <link rel="icon" href="/favicon.ico" />
+    <script src="https://cdn.jsdelivr.net/npm/@mux/mux-player"></script>
+    <style>
+        :root { --green: #00b140; --panel: #101010; }
+        *, *::before, *::after { box-sizing: border-box; }
+        html { font-size: min(1.05vw, 1.9vh); }
+        html, body {
+            margin: 0;
+            height: 100%;
+            overflow: hidden;
+            background: var(--green);
+            color: #fff;
+            font-family: 'Helvetica Now', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            user-select: none;
+        }
+
+        #stage { position: fixed; inset: 0; }
+
+        mux-player {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            --media-object-fit: contain;
+            --media-background-color: transparent;
+            --controls: none;
+            pointer-events: none;
+            opacity: 0;
+        }
+        mux-player.on { opacity: 1; }
+
+        #top {
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 1.5rem;
+        }
+        .brand, #clock {
+            background: var(--panel);
+            padding: 0.45rem 0.9rem;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+        #clock { font-variant-numeric: tabular-nums; font-weight: 500; letter-spacing: 0.1em; }
+
+        #sound {
+            position: absolute;
+            top: 1.2rem; left: 50%;
+            transform: translateX(-50%);
+            display: none;
+            background: #fff;
+            color: #000;
+            border: 0;
+            padding: 0.6rem 1.2rem;
+            font: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+        }
+        #sound.visible { display: block; }
+
+        #bottom {
+            position: absolute;
+            left: 0; right: 0; bottom: 0;
+            padding: 0 1.5rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        #now {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 2rem;
+            padding: 1.1rem 1.5rem 1.3rem;
+            background: var(--panel);
+            border-left: 0.35rem solid #fff;
+            overflow: hidden;
+        }
+        #now-label { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.65; }
+        #now-title { font-size: 2.7rem; font-weight: 800; line-height: 1.05; text-transform: uppercase; margin-top: 0.2rem; }
+        #now-sub { font-size: 1.25rem; opacity: 0.8; margin-top: 0.35rem; min-height: 1.5rem; }
+        #now-next { text-align: right; flex-shrink: 0; max-width: 40%; }
+        #now-next .label { font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.55; }
+        #now-next .value { font-size: 1.4rem; font-weight: 600; margin-top: 0.2rem; }
+        #now-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 0.3rem; background: rgba(255, 255, 255, 0.15); }
+        #now-fill { height: 100%; width: 0; background: #fff; }
+
+        #grid { display: flex; flex-direction: column; gap: 0.3rem; }
+        .block { display: flex; gap: 0.3rem; align-items: stretch; }
+        .block-label {
+            flex: 0 0 8.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            color: #000;
+            font-size: 0.95rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            font-variant-numeric: tabular-nums;
+        }
+        .chip {
+            position: relative;
+            flex-basis: 0;
+            flex-shrink: 1;
+            min-width: 0;
+            padding: 0.4rem 0.6rem 0.5rem;
+            background: var(--panel);
+            overflow: hidden;
+        }
+        .chip-time { font-size: 0.8rem; opacity: 0.6; font-variant-numeric: tabular-nums; }
+        .chip-title { font-size: 1rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .chip .fill { position: absolute; left: 0; bottom: 0; height: 0.25rem; width: 0; background: #fff; }
+        .chip.past { color: rgba(255, 255, 255, 0.35); }
+        .chip.now { background: #fff; color: #000; }
+        .chip.now .chip-time { opacity: 0.7; }
+        .chip.now .fill { background: #000; }
+
+        @media (orientation: portrait) {
+            html { font-size: 2.4vw; }
+            #now { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+            #now-title { font-size: 2.2rem; }
+            #now-next { text-align: left; max-width: 100%; }
+            .block { flex-wrap: wrap; }
+            .block-label { flex: 1 0 100%; padding: 0.2rem; }
+            .chip { flex: 1 1 30% !important; }
+        }
+    </style>
+</head>
+<body>
+    <div id="stage">
+        <mux-player id="player" stream-type="on-demand" preload="auto" playsinline nohotkeys nopip nocontrols default-hidden-captions></mux-player>
+
+        <div id="top">
+            <div class="brand">Feliz año TOXI</div>
+            <div id="clock">--:--:--</div>
+        </div>
+
+        <button id="sound" type="button">Tocá para activar el sonido</button>
+
+        <div id="bottom">
+            <div id="now">
+                <div>
+                    <div id="now-label">—</div>
+                    <div id="now-title">—</div>
+                    <div id="now-sub"></div>
+                </div>
+                <div id="now-next">
+                    <div class="label">A continuación</div>
+                    <div class="value" id="now-next-value">—</div>
+                </div>
+                <div id="now-progress"><div id="now-fill"></div></div>
+            </div>
+            <div id="grid"></div>
+        </div>
+    </div>
+
+    <script>
+    (function () {
+        // Emisión: 31/12/2026 20:00 (ART). Para probar: /tv/feliz-año-toxi?start=2026-12-14T16:30:00-03:00
+        var DEFAULT_START = '2026-12-31T20:00:00-03:00';
+        var startParam = new URLSearchParams(location.search).get('start');
+        var parsed = startParam ? Date.parse(startParam) : NaN;
+        var EVENT_START = isNaN(parsed) ? Date.parse(DEFAULT_START) : parsed;
+
+        // clip: id de Mux, duración en segundos, título, from = segundo de inicio dentro del video (recortes).
+        // Un bloque sin clips queda en verde (pantalla de chroma) hasta que termina su horario.
+        function c(id, dur, title, from) { return { id: id, dur: dur, title: title, from: from || 0 }; }
+        function s(title, min, clips) { return { title: title, min: min, clips: clips || [] }; }
+
+        var SLOTS = [
+            // Bloque 20:00 – 22:00
+            s('MERS', 20, [
+                c('KMqFFjIjC4R7FafgSiwFb8oRnDDwkyzq7YDgcMsp9zg', 1070, 'MERS VLOG 1'),
+                c('tO6fLZLhMaKNEdsPPtavrKgXrEwKTqjCR1xhyI00rvM00', 87, 'El MERS llegó a Ballesteros')
+            ]),
+            s('Moniyisus + ODELaR', 20, [
+                c('rQxbY62mGq2UQJ00zWRDXiRwBzP2vPZI9LkRLnMg8c5I', 868, 'MONIYISUS Navidad 2024'),
+                c('02gDf9x8Z01J8ISIKrlC9DMItd02UI029ikQ1T29Sca02z1U', 53, 'MONIYISUS — Tráiler')
+            ]),
+            s('Naranjax', 15),
+            s('Otro día en la red', 15, [
+                c('QUElHo8r5HtNqfh02XfGKm85jUJ01iTGbkyn2D4BeYNZI', 189, 'Capítulo 0 — T1 EP 1'),
+                c('K6p6zWxcLOtRXb02eWcic00RYQG8SwDxE014o9007ZTBwm8', 588, 'III — T1 EP 3')
+            ]),
+            s('Concierto Hospital', 15),
+            s('Premios Toxi', 15),
+            s('Kabra de pata', 10),
+            s('Bitcoin Journey', 10),
+
+            // Bloque 22:00 – 00:00
+            s('Detrás de las risas', 30, [
+                c('Zt024bfBG5LGLnsYHY9VrMe2LbvRlInCPZBlGnhTrEWU', 1701, 'TOXI: Detrás de las risas')
+            ]),
+            s('Moniyisus: ELO', 10, [
+                c('8vsNgManYCAW6OAl3IJIRoWrqlQs4eIXWOwtxhrq5Ug', 400, 'ELO')
+            ]),
+            s('Las formas del laberinto CCK', 15, [
+                c('tUZ7gRedTD1q602xkadggUxC024cXAN7jxGhIfR73AbIE', 110, 'Palacio Libertad'),
+                c('StpQCayHgfczOfy8q9D2UctIoZDrnNTu02ULCQQQr9fA', 108, 'Tráiler'),
+                c('2r02CagTvJJIcQ6tp9z01xL5lnAJzRpRSpQrbN00fx8ZAQ', 71, 'Premuestra'),
+                c('lMXKqJZceO4ZN1acWwwBSJH38xGDPcRrJAwH9gns56U', 241, 'Recorrido completo'),
+                c('cseBPfceuHCbWY3D2OF7WMtQ7DmaYhSdR4ekSOD7QT4', 161, 'Yuyo Noé recorre la obra')
+            ]),
+            s('Sinapsis: La obra', 20),
+            s('Diseño de entornos virtuales', 25, [
+                c('3BVE8OnOdAC02iUpm00HshLkRWnR4cQ7kFSaUEQoXR1IM', 1500, 'Diseño de entornos virtuales — Clase 00')
+            ]),
+            s('Radiofarmacia', 20),
+
+            // Bloque 00:00 – 02:00
+            s('Herzfeld', 10),
+            s('Toxi Drone', 20, [
+                c('fQsnlov4HJ1dGFqLMgndQED7ryQKDcjd1J6X75nXCMk', 248, 'Embajada Yugoslava'),
+                c('2hIddE54PMpOL01pS00hxZgoqt7GbkbYlIJ00aI3ynneTs', 239, 'SUTEP — Recorrido drone'),
+                c('4vD7FFR27nzm8yLOPGcVHRaAHd01ODSw6RBQpMgLEU01E', 582, 'Ex Embajada Yugoslava — Recorrido')
+            ]),
+            s('EDLP Drama: Wicked', 25),
+            s('Podcast Juana', 15),
+            s('EDLP Drama: Cherry Tree Lane', 25),
+            s('Jucamps', 25, [
+                c('2yiwT02f7uhnx6yX01qo4b52iffRv8CSVqyMBsYNR02zLY', 1333, 'IDA — Claire Fatale & Julian Camps')
+            ])
+        ];
+
+        var acc = 0;
+        SLOTS.forEach(function (slot, i) {
+            slot.index = i;
+            slot.start = acc;
+            acc += slot.min * 60;
+            slot.end = acc;
+            slot.block = Math.floor(slot.start / 7200);
+        });
+        var TOTAL = acc;
+
+        var pad = function (n) { return String(n).padStart(2, '0'); };
+        var art = function (ms) { return new Date(ms - 3 * 3600 * 1000); };
+        var hhmm = function (ms) { var d = art(ms); return pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()); };
+        var slotTime = function (slot) { return hhmm(EVENT_START + slot.start * 1000); };
+
+        var $ = function (id) { return document.getElementById(id); };
+        var player = $('player');
+        var el = {
+            clock: $('clock'), label: $('now-label'), title: $('now-title'), sub: $('now-sub'),
+            next: $('now-next-value'), fill: $('now-fill'), grid: $('grid'), sound: $('sound')
+        };
+
+        // Grilla: una fila por bloque de 2 horas, el ancho de cada celda es proporcional a su duración.
+        var chips = [];
+        var blocks = {};
+        SLOTS.forEach(function (slot) {
+            if (!blocks[slot.block]) {
+                var row = document.createElement('div');
+                row.className = 'block';
+                var from = EVENT_START + slot.block * 7200 * 1000;
+                var label = document.createElement('div');
+                label.className = 'block-label';
+                label.textContent = hhmm(from) + ' – ' + hhmm(from + 7200 * 1000);
+                row.appendChild(label);
+                el.grid.appendChild(row);
+                blocks[slot.block] = row;
+            }
+            var chip = document.createElement('div');
+            chip.className = 'chip';
+            chip.style.flexGrow = slot.min;
+            chip.innerHTML = '<div class="chip-time"></div><div class="chip-title"></div><i class="fill"></i>';
+            chip.children[0].textContent = slotTime(slot);
+            chip.children[1].textContent = slot.title;
+            chip.title = slotTime(slot) + ' ' + slot.title;
+            blocks[slot.block].appendChild(chip);
+            chips.push({ node: chip, fill: chip.children[2] });
+        });
+
+        // Corrige relojes desbalanceados usando el encabezado Date del servidor.
+        var clockOffset = 0;
+        function now() { return Date.now() + clockOffset; }
+        fetch('/favicon.ico', { method: 'HEAD', cache: 'no-store' }).then(function (res) {
+            var server = Date.parse(res.headers.get('date'));
+            if (!isNaN(server) && Math.abs(server - Date.now()) > 2000) clockOffset = server - Date.now();
+        }).catch(function () {});
+
+        function locate(t) {
+            if (t < 0) return { phase: 'before' };
+            if (t >= TOTAL) return { phase: 'after' };
+            var slot = SLOTS.find(function (x) { return t < x.end; });
+            var off = t - slot.start;
+            var elapsed = 0;
+            for (var k = 0; k < slot.clips.length; k++) {
+                var clip = slot.clips[k];
+                if (off < elapsed + clip.dur) return { phase: 'live', slot: slot, off: off, clip: clip, clipOff: off - elapsed };
+                elapsed += clip.dur;
+            }
+            return { phase: 'live', slot: slot, off: off, clip: null, clipOff: 0 };
+        }
+
+        var curId = '';
+        var loaded = false;
+        var pendingSeek = 0;
+        var shown = '';
+
+        player.addEventListener('loadedmetadata', function () {
+            if (!curId) return;
+            player.currentTime = pendingSeek;
+            loaded = true;
+            tryPlay();
+        });
+        player.addEventListener('playing', function () { if (curId) player.classList.add('on'); });
+        player.addEventListener('ended', function () { player.classList.remove('on'); });
+
+        function tryPlay() {
+            var p = player.play();
+            if (p && p.catch) {
+                p.catch(function (err) {
+                    // Autoplay con sonido bloqueado: arrancar mudo y ofrecer activar el audio.
+                    if (err && err.name === 'NotAllowedError' && !player.muted) {
+                        player.muted = true;
+                        el.sound.classList.add('visible');
+                        var p2 = player.play();
+                        if (p2 && p2.catch) p2.catch(function () {});
+                    }
+                });
+            }
+        }
+
+        el.sound.addEventListener('click', function () {
+            player.muted = false;
+            player.volume = 1;
+            el.sound.classList.remove('visible');
+            tryPlay();
+        });
+
+        function setVideo(clip, clipOff) {
+            if (!clip) {
+                if (curId) {
+                    player.pause();
+                    player.removeAttribute('playback-id');
+                    curId = '';
+                    loaded = false;
+                }
+                player.classList.remove('on');
+                return;
+            }
+            var target = clip.from + clipOff;
+            if (curId !== clip.id) {
+                curId = clip.id;
+                loaded = false;
+                pendingSeek = target;
+                player.classList.remove('on');
+                player.setAttribute('playback-id', clip.id);
+                return;
+            }
+            if (!loaded) return;
+            if (Math.abs((player.currentTime || 0) - target) > 3 && !player.ended) player.currentTime = target;
+            if (player.paused && !player.ended) tryPlay();
+        }
+
+        function countdown(sec) {
+            var d = Math.floor(sec / 86400);
+            var rest = sec - d * 86400;
+            var txt = pad(Math.floor(rest / 3600)) + ':' + pad(Math.floor(rest % 3600 / 60)) + ':' + pad(Math.floor(rest % 60));
+            return d ? d + 'd ' + txt : txt;
+        }
+
+        function render(state, t) {
+            var label, title, sub = '', next = '—', pct = 0, curIndex = -1;
+            if (state.phase === 'before') {
+                label = 'Empieza el ' + pad(art(EVENT_START).getUTCDate()) + '/' + pad(art(EVENT_START).getUTCMonth() + 1) + ' a las ' + hhmm(EVENT_START);
+                title = 'Feliz año TOXI';
+                sub = 'Faltan ' + countdown(-t);
+                next = slotTime(SLOTS[0]) + ' · ' + SLOTS[0].title;
+            } else if (state.phase === 'after') {
+                label = 'Fin de la transmisión';
+                title = '¡Feliz año TOXI!';
+                sub = 'Gracias por acompañarnos.';
+                curIndex = SLOTS.length;
+            } else {
+                var slot = state.slot;
+                curIndex = slot.index;
+                label = 'Ahora · ' + slotTime(slot);
+                title = slot.title;
+                if (state.clip && state.clip.title !== slot.title) sub = state.clip.title;
+                var nx = SLOTS[slot.index + 1];
+                next = nx ? slotTime(nx) + ' · ' + nx.title : 'Fin de la transmisión';
+                pct = Math.min(100, state.off / (slot.end - slot.start) * 100);
+            }
+
+            var key = label + '|' + title + '|' + sub + '|' + next;
+            if (key !== shown) {
+                shown = key;
+                el.label.textContent = label;
+                el.title.textContent = title;
+                el.sub.textContent = sub;
+                el.next.textContent = next;
+                document.title = state.phase === 'live' ? title + ' — FELIZ AÑO TOXI' : 'FELIZ AÑO TOXI';
+            } else if (state.phase === 'before') {
+                el.sub.textContent = sub;
+            }
+            el.fill.style.width = pct + '%';
+
+            chips.forEach(function (chip, i) {
+                var cls = 'chip' + (i < curIndex ? ' past' : i === curIndex ? ' now' : '');
+                if (chip.node.className !== cls) chip.node.className = cls;
+                chip.fill.style.width = i === curIndex ? pct + '%' : '0';
+            });
+        }
+
+        function tick() {
+            var ms = now();
+            var t = (ms - EVENT_START) / 1000;
+            var state = locate(t);
+            el.clock.textContent = hhmm(ms) + ':' + pad(art(ms).getUTCSeconds());
+            render(state, t);
+            if (state.phase === 'live') setVideo(state.clip, state.clipOff);
+            else setVideo(null, 0);
+        }
+
+        tick();
+        setInterval(tick, 500);
+    })();
+    </script>
+</body>
+</html>

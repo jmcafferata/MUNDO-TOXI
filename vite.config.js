@@ -91,6 +91,7 @@ export default defineConfig({
         ...universityInputs,
         plantform: resolve(__dirname, 'plantform.html'),
         tv: resolve(__dirname, 'tv.html'),
+        felizAnoToxi: resolve(__dirname, 'feliz-ano-toxi.html'),
         noticias: resolve(__dirname, 'noticias.html'),
         zapping: resolve(__dirname, 'zapping.html'),
         privacyPolicy: resolve(__dirname, 'privacy-policy.html'),
