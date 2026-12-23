@@ -25,6 +25,7 @@
         }
 
         #stage { position: fixed; inset: 0; }
+        body.hide-ui #top, body.hide-ui #bottom { display: none; }
 
         mux-player {
             position: absolute;
@@ -259,6 +260,13 @@
         var slotTime = function (slot) { return hhmm(EVENT_START + slot.start * 1000); };
 
         var $ = function (id) { return document.getElementById(id); };
+
+        // UI: ?ui=0 la oculta desde el inicio; la tecla H o doble clic la alterna.
+        var uiParam = new URLSearchParams(location.search).get('ui');
+        if (uiParam === '0' || uiParam === 'off' || uiParam === 'false') document.body.classList.add('hide-ui');
+        function toggleUi() { document.body.classList.toggle('hide-ui'); }
+        document.addEventListener('keydown', function (e) { if (e.key === 'h' || e.key === 'H') toggleUi(); });
+        document.addEventListener('dblclick', toggleUi);
         var player = $('player');
         var el = {
             clock: $('clock'), label: $('now-label'), title: $('now-title'), sub: $('now-sub'),
