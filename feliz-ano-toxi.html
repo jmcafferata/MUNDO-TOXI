@@ -332,7 +332,10 @@
             loaded = true;
             tryPlay();
         });
-        player.addEventListener('playing', function () { if (curId) player.classList.add('on'); });
+        player.addEventListener('playing', function () {
+            if (curId) player.classList.add('on');
+            if (player.muted) el.sound.classList.add('visible');
+        });
         player.addEventListener('ended', function () { player.classList.remove('on'); });
 
         function tryPlay() {
@@ -350,11 +353,16 @@
             }
         }
 
-        el.sound.addEventListener('click', function () {
+        function unmute() {
             player.muted = false;
             player.volume = 1;
             el.sound.classList.remove('visible');
             tryPlay();
+        }
+        el.sound.addEventListener('click', unmute);
+        // Cualquier gesto del usuario habilita el audio (política de autoplay del navegador).
+        ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+            document.addEventListener(ev, function () { if (player.muted) unmute(); }, { passive: true });
         });
 
         function setVideo(clip, clipOff) {
