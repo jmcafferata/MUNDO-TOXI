@@ -189,6 +189,10 @@
       "destination": "/privacy-policy.html"
     },
     {
+      "source": "/privacy-publicador",
+      "destination": "/privacy-publicador.html"
+    },
+    {
       "source": "/about",
       "destination": "/about.html"
     },

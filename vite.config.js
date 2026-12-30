@@ -95,6 +95,7 @@ export default defineConfig({
         noticias: resolve(__dirname, 'noticias.html'),
         zapping: resolve(__dirname, 'zapping.html'),
         privacyPolicy: resolve(__dirname, 'privacy-policy.html'),
+        privacyPublicador: resolve(__dirname, 'privacy-publicador.html'),
         about: resolve(__dirname, 'about.html'),
         venadoTuertoElMusical: resolve(__dirname, 'venado-tuerto-el-musical.html'),
         trabajos: resolve(__dirname, 'trabajos/index.html'),

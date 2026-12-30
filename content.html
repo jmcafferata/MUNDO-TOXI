@@ -493,8 +493,34 @@
         const topCollections = Object.entries(collectionCounts)
             .filter(([c]) => !['tv', 'radio'].includes(c))
             .sort((a, b) => b[1] - a[1])
-            .slice(0, 14)
             .map(([c]) => c);
+
+        const COLLECTION_LABEL = {
+            'agro-toxi': 'Agro TOXI',
+            'edlp-drama': 'EDLP Drama',
+            'otro-dia-en-la-red': 'Otro día en la red',
+            'pizza-y-pagni': 'Pizza y Pagni',
+            'toxi-documentales': 'TOXI Documentales',
+            'toxi-kids': 'TOXI Kids',
+            'toxi-vr': 'TOXI VR',
+            'toxi-ads': 'TOXI Ads',
+            'toxi-films': 'TOXI Films',
+            'toxi-gaming': 'TOXI Gaming',
+            'toxi-music': 'TOXI Music',
+            'toxi-noticias': 'TOXI Noticias',
+            'toxi-print': 'TOXI Print',
+            'toxi-streaming': 'TOXI Streaming',
+            'toxi-teatro': 'TOXI Teatro',
+            'toxi-university': 'TOXI University',
+            'what-show': 'What Show',
+            'xplora-ciencia': 'Xplora Ciencia',
+            vivo: 'En vivo',
+        };
+        function collectionLabel(c) {
+            if (COLLECTION_LABEL[c]) return COLLECTION_LABEL[c];
+            const text = c.replace(/-/g, ' ');
+            return text.charAt(0).toUpperCase() + text.slice(1);
+        }
 
         const chipsEl = document.getElementById('chips');
         const featuredEl = document.getElementById('featured-strip');
@@ -509,7 +535,7 @@
             topCollections.forEach(c => {
                 const chip = document.createElement('div');
                 chip.className = 'chip' + (activeChip === c ? ' active' : '');
-                chip.textContent = c;
+                chip.textContent = collectionLabel(c);
                 chip.onclick = () => { activeChip = c; renderChips(); renderGrid(); };
                 chipsEl.appendChild(chip);
             });

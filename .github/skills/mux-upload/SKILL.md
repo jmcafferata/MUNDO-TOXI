@@ -17,14 +17,16 @@ Run it with `mode: async` (a 1 GB file takes ~5-10 min plus encoding) and read t
 
 ## 2. Register in "content"
 
-Add one line to `PLAYLIST_SOURCE` in `api/playlist.mjs` (after the last entry of the same collection), using `playbackId` as `id`:
+"Content" (content.html) reads `src/content.js` (`CONTENT_SOURCE`); the TV API reads `api/playlist.mjs` (`PLAYLIST_SOURCE`). Add the same line to BOTH files (after the last entry of the same collection), using `playbackId` as `id`:
 
 ```js
 { id: '<playbackId>', duration: <duration>, title: '<title>', slug: '', type: 'documental', year: 2026, onTV: true, release: '<ISO now>', collections: ['<collection>'] },
 ```
 
 - `type`: `narrativo` (episodes), `documental` (BTS/best-of/specials), `promocional`, `musical`, `vivo`, `evento`.
-- Series "Otro día en la red" uses collection `otro-dia-en-la-red`. Episodes are named `<Título> — Otro día en la red 2xNN`; extras are not episodes and carry no number.
+- Series "Otro día en la red" uses collection `otro-dia-en-la-red`; EDLP theatre/drama uses `edlp-drama` (+ `toxi-teatro`). Episodes are named `<Título> — Otro día en la red 2xNN`; extras are not episodes and carry no number.
+- New collection slugs need a display name in `COLLECTION_LABEL` in `content.html` (otherwise it shows the slug with dashes replaced by spaces).
+- Mux titles may differ from the catalog title; list recent assets with `GET /video/v1/assets?limit=N` to find the playback ID/duration when the user says they already uploaded.
 - `content-ids.txt` and `mux-playback-ids.txt` are stale snapshots; don't update them.
 
 ## 3. Register in a page's specials (when requested)
@@ -36,5 +38,7 @@ In `otro-dia-en-la-red.html`, append to the `SPECIALS` array: `{ id: '<playbackI
 ```powershell
 cd "C:\Users\JM\Desktop\MUNDO TOXI"; node -e "import('./api/playlist.mjs').then(m=>console.log(m.PLAYLIST.find(x=>x.id==='<playbackId>')))"
 ```
+
+`src/content.js` is ESM under a non-module package: copy it to `%TEMP%\x.mjs` and import that to check it loads.
 
 Deploying is separate; mention that the changed files must be deployed.

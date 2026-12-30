@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy / Política de Privacidad – TOXI Media Publisher</title>
+  <meta name="description" content="Privacy policy / Política de privacidad de la herramienta interna de publicación de TOXI Media (YouTube e Instagram)." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/favicon.ico" />
+  <style>
+    @font-face {
+      font-family: 'Helvetica Now';
+      src: url('/HelveticaNowDisplay-Bold.otf') format('opentype');
+      font-weight: bold;
+    }
+    @font-face {
+      font-family: 'Helvetica Now';
+      src: url('/HelveticaNowDisplay-Light.otf') format('opentype');
+      font-weight: 300;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: #000;
+      color: #fff;
+      font-family: 'Helvetica Now', Helvetica, Arial, sans-serif;
+      font-weight: 300;
+      min-height: 100%;
+    }
+
+    header {
+      padding: 40px 48px 0;
+    }
+    header a {
+      font-family: 'Helvetica Now', Helvetica, Arial, sans-serif;
+      font-weight: bold;
+      font-size: 1rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+      opacity: 0.6;
+      transition: opacity 0.2s;
+    }
+    header a:hover { opacity: 1; }
+
+    main {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 80px 32px 120px;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: 'Helvetica Now', Helvetica, Arial, sans-serif;
+      font-weight: bold;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: #555;
+      margin-bottom: 64px;
+      letter-spacing: 0.05em;
+    }
+
+    section {
+      margin-bottom: 52px;
+      border-top: 1px solid #1a1a1a;
+      padding-top: 32px;
+    }
+
+    h2 {
+      font-family: 'Helvetica Now', Helvetica, Arial, sans-serif;
+      font-weight: bold;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 18px;
+    }
+
+    p, li {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: #ccc;
+    }
+
+    ul {
+      padding-left: 1.4em;
+      margin-top: 8px;
+    }
+    li { margin-bottom: 6px; }
+
+    a.inline {
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    a.inline:hover { color: #aaa; }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      font-size: 0.75rem;
+      color: #333;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .lang-toggle {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 64px;
+    }
+    .lang-toggle button {
+      background: none;
+      border: 1px solid #333;
+      color: #666;
+      font-family: 'Helvetica Now', Helvetica, Arial, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .lang-toggle button.active {
+      border-color: #fff;
+      color: #fff;
+    }
+    .lang-toggle button:hover {
+      border-color: #666;
+      color: #ccc;
+    }
+
+    .lang-block { display: none; }
+    .lang-block.visible { display: block; }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="/">← TOXI MEDIA</a>
+</header>
+
+<main>
+  <p class="tag">Legal</p>
+  <h1>Privacy Policy /<br>Política de Privacidad</h1>
+
+  <div class="lang-toggle">
+    <button id="btn-en" class="active" onclick="setLang('en')">English</button>
+    <button id="btn-es" onclick="setLang('es')">Español</button>
+  </div>
+
+  <!-- ===== ENGLISH ===== -->
+  <div id="lang-en" class="lang-block visible">
+    <p class="subtitle">TOXI Media Publisher — Last updated: December 2026</p>
+
+    <section>
+      <h2>1. What This Tool Is</h2>
+      <p>
+        <strong>TOXI Media Publisher</strong> is an internal tool operated by <strong>TOXI Media</strong>
+        (<a class="inline" href="https://www.toxi.media">toxi.media</a>). It publishes short video clips that
+        TOXI Media itself produced to TOXI Media's own YouTube channel and Instagram account on a daily schedule.
+        It is not offered to the public, has no end users, and does not require anyone to create an account.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Access to Google and YouTube Data</h2>
+      <p>
+        The tool uses YouTube API Services. A TOXI Media administrator authorizes it once with their own Google
+        account, and it requests a single permission (scope):
+      </p>
+      <ul>
+        <li><code>https://www.googleapis.com/auth/youtube.upload</code> — to upload videos and set their title, description, and publishing schedule on TOXI Media's own channel.</li>
+      </ul>
+      <p>
+        The tool does not read the channel's videos, comments, subscribers, or analytics, and it does not access
+        any other Google data or any information about viewers or other users.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Access to Instagram Data</h2>
+      <p>
+        For Instagram, the tool uses Meta's Instagram API to publish Reels to TOXI Media's own professional
+        account. It does not access private messages, followers' personal data, or any other user's content.
+      </p>
+    </section>
+
+    <section>
+      <h2>4. What We Store</h2>
+      <ul>
+        <li>Authorization credentials (access tokens) are kept only in the encrypted secrets store of our private code repository and automation service (GitHub Actions). They are never published or placed in the source code.</li>
+        <li>The video files, titles, captions, and publishing calendar are kept in that same private repository.</li>
+        <li>We do not collect, store, or process personal data of third parties, and we do not use cookies, analytics, or advertising.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Use and Sharing</h2>
+      <p>
+        Information obtained through Google APIs is used only to publish TOXI Media's own videos. It is not sold,
+        shared, transferred to third parties, or used for advertising, profiling, or any other purpose.
+        TOXI Media's use and transfer to any other app of information received from Google APIs will adhere to the
+        <a class="inline" href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+        including the Limited Use requirements.
+      </p>
+    </section>
+
+    <section>
+      <h2>6. Third-Party Terms</h2>
+      <p>
+        By using YouTube API Services, TOXI Media is bound by the
+        <a class="inline" href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.
+        See also the <a class="inline" href="https://policies.google.com/privacy">Google Privacy Policy</a> and the
+        <a class="inline" href="https://privacycenter.instagram.com/policy">Instagram Privacy Policy</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. Revoking Access and Deleting Data</h2>
+      <ul>
+        <li>Google: you can revoke the tool's access at any time at <a class="inline" href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+        <li>Instagram: remove the app under Settings → Apps and websites in the Instagram account.</li>
+        <li>When access is revoked, the stored credentials stop working and are deleted from our secrets store.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>8. Changes to This Policy</h2>
+      <p>
+        If the tool starts handling additional data, this policy will be updated before that happens and the new
+        version will be available at this same URL.
+      </p>
+    </section>
+
+    <section>
+      <h2>9. Contact</h2>
+      <p>
+        For any privacy-related questions, contact us at
+        <a class="inline" href="mailto:hola@toxi.media">hola@toxi.media</a>
+        or visit <a class="inline" href="https://toxi.media">toxi.media</a>.
+      </p>
+    </section>
+  </div>
+
+  <!-- ===== ESPAÑOL ===== -->
+  <div id="lang-es" class="lang-block">
+    <p class="subtitle">TOXI Media Publisher — Última actualización: diciembre 2026</p>
+
+    <section>
+      <h2>1. Qué es esta herramienta</h2>
+      <p>
+        <strong>TOXI Media Publisher</strong> es una herramienta interna operada por <strong>TOXI Media</strong>
+        (<a class="inline" href="https://www.toxi.media">toxi.media</a>). Publica, según un calendario diario,
+        recortes de video producidos por TOXI Media en el canal de YouTube y en la cuenta de Instagram de TOXI Media.
+        No se ofrece al público, no tiene usuarios finales y no requiere que nadie cree una cuenta.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Acceso a datos de Google y YouTube</h2>
+      <p>
+        La herramienta usa YouTube API Services. Un administrador de TOXI Media la autoriza una única vez con su
+        propia cuenta de Google, y solicita un solo permiso (scope):
+      </p>
+      <ul>
+        <li><code>https://www.googleapis.com/auth/youtube.upload</code> — para subir videos y definir su título, descripción y programación de publicación en el canal de TOXI Media.</li>
+      </ul>
+      <p>
+        La herramienta no lee los videos, comentarios, suscriptores ni estadísticas del canal, y no accede a ningún
+        otro dato de Google ni a información de espectadores u otros usuarios.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Acceso a datos de Instagram</h2>
+      <p>
+        En Instagram, la herramienta usa la API de Instagram de Meta para publicar Reels en la cuenta profesional
+        de TOXI Media. No accede a mensajes privados, a datos personales de seguidores ni a contenido de otros usuarios.
+      </p>
+    </section>
+
+    <section>
+      <h2>4. Qué almacenamos</h2>
+      <ul>
+        <li>Las credenciales de autorización (tokens de acceso) se guardan únicamente en el almacén de secretos cifrados de nuestro repositorio privado y servicio de automatización (GitHub Actions). Nunca se publican ni se incluyen en el código fuente.</li>
+        <li>Los archivos de video, títulos, textos y el calendario de publicación se guardan en ese mismo repositorio privado.</li>
+        <li>No recopilamos, almacenamos ni procesamos datos personales de terceros, y no usamos cookies, analítica ni publicidad.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Uso y comparación de datos</h2>
+      <p>
+        La información obtenida a través de las APIs de Google se usa únicamente para publicar los videos propios de
+        TOXI Media. No se vende, comparte, transfiere a terceros ni se usa para publicidad, elaboración de perfiles
+        u otro fin. El uso y la transferencia que TOXI Media haga a cualquier otra app de la información recibida de
+        las APIs de Google cumplirán con la
+        <a class="inline" href="https://developers.google.com/terms/api-services-user-data-policy">Política de datos de usuario de los servicios de API de Google</a>,
+        incluidos los requisitos de uso limitado.
+      </p>
+    </section>
+
+    <section>
+      <h2>6. Condiciones de terceros</h2>
+      <p>
+        Al usar YouTube API Services, TOXI Media queda sujeta a las
+        <a class="inline" href="https://www.youtube.com/t/terms">Condiciones del servicio de YouTube</a>.
+        Ver también la <a class="inline" href="https://policies.google.com/privacy">Política de privacidad de Google</a> y la
+        <a class="inline" href="https://privacycenter.instagram.com/policy">Política de privacidad de Instagram</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. Revocar el acceso y eliminar datos</h2>
+      <ul>
+        <li>Google: podés revocar el acceso de la herramienta en cualquier momento en <a class="inline" href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+        <li>Instagram: quitá la app en Configuración → Apps y sitios web de la cuenta de Instagram.</li>
+        <li>Al revocar el acceso, las credenciales guardadas dejan de funcionar y se eliminan de nuestro almacén de secretos.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>8. Cambios en esta política</h2>
+      <p>
+        Si la herramienta pasa a manejar datos adicionales, esta política se actualizará antes de que eso ocurra y
+        la nueva versión estará disponible en esta misma URL.
+      </p>
+    </section>
+
+    <section>
+      <h2>9. Contacto</h2>
+      <p>
+        Ante cualquier consulta sobre privacidad podés escribirnos a
+        <a class="inline" href="mailto:hola@toxi.media">hola@toxi.media</a>
+        o visitar <a class="inline" href="https://toxi.media">toxi.media</a>.
+      </p>
+    </section>
+  </div>
+
+</main>
+
+<footer>© TOXI Media — toxi.media</footer>
+
+<script>
+  function setLang(lang) {
+    document.getElementById('lang-en').classList.toggle('visible', lang === 'en');
+    document.getElementById('lang-es').classList.toggle('visible', lang === 'es');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+  }
+</script>
+
+</body>
+</html>

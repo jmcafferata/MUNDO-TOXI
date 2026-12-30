@@ -152,6 +152,10 @@ export const CONTENT_SOURCE = [
      {id:'022eSJM00rqJ0142OnRP9SYvim87u7xvk00mWC8LpA9EeFA', title: 'ODELaR Animal — Otro día en la red 2x21', duration: 280,type: 'narrativo', year: 2026, onTV: true, release: '2026-11-19T22:18:01', collections: ['otro-dia-en-la-red']},
      {id:"02tRwNhcnJPbuyxrB00pkbEUuB7r02Vmub1O5mU3CSx6QQ",title:'Odelando por Rosario — Otro día en la red 2x22',duration:171,type: 'narrativo', year: 2026, onTV: true, release: '2026-11-27T22:18:01', collections: ['otro-dia-en-la-red']},
   { id: 'ntpN019YVS8FnFx6GLWJkbwGQhbcCispsa01kdDzi9Ypk', duration: 185, title: 'Periodismo odeliano — Otro día en la red 2x23', slug: '', type: 'narrativo', year: 2026, onTV: true, release: '2026-12-04T22:18:01', collections: ['otro-dia-en-la-red'] },
+    { id: 'vINCm847RCZVsOL8dcVD01vaXKcKz026M02fy9qJEkOLOM', duration: 1354.436422, title: 'Lo mejor de Otro día en la red', slug: '', type: 'documental', year: 2026, onTV: true, release: '2026-12-15T00:50:00', collections: ['otro-dia-en-la-red'] },
+    { id: 'tOidQ5QkoNP00OAwEoz02HVWsrpgJLLKtlbFD01LHfGf34', duration: 146, title: 'ODELAR: Especial de Navidad', slug: '', type: 'narrativo', year: 2026, onTV: true, release: '2026-12-24T13:50:00', collections: ['otro-dia-en-la-red'] },
+    { id: 'dZ2mYyJ7JD7Ww01Qj9rpjxq02cB2O6WUXV5Fnx6ZNGKR4', duration: 4895.808544, title: 'The Wicked Witch of the West — Parte 1 — EDLP Drama', slug: '', type: 'evento', year: 2026, onTV: true, release: '2026-12-28T22:40:00', collections: ['edlp-drama', 'toxi-teatro'] },
+    { id: 'JF9ajELiHpjbxi01EknjBLJ9rF7EAOpO01o6b01u4e3lsY', duration: 2791.289467, title: 'The Wicked Witch of the West — Parte 2 — EDLP Drama', slug: '', type: 'evento', year: 2026, onTV: true, release: '2026-12-28T22:41:00', collections: ['edlp-drama', 'toxi-teatro'] },
 
 
   
