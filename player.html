@@ -109,18 +109,34 @@
         const errorBox = document.getElementById('error');
         let currentId = null;
 
+        // Acepta 1h22m, 8s, 90 o 1:30. Si no se entiende, arranca de cero.
+        function parseStartTime(text) {
+            const value = (text || '').trim().toLowerCase();
+            const units = value.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/);
+            if (units) return Number(units[1] || 0) * 3600 + Number(units[2] || 0) * 60 + Number(units[3] || 0);
+            return parseClipTime(value) || 0;
+        }
+
         function load() {
-            const id = decodeURIComponent(location.hash.slice(1)).trim();
+            // El tiempo puede venir antes del # (?t=8s#ID) o al final (#ID?t=8s, #ID&t=8s).
+            const [rawId, ...hashParams] = decodeURIComponent(location.hash.slice(1)).split(/[?&]/);
+            const id = rawId.trim();
+            const time = new URLSearchParams(hashParams.join('&')).get('t') || new URLSearchParams(location.search).get('t');
+            const start = parseStartTime(time);
             if (!/^[A-Za-z0-9_-]+$/.test(id)) {
                 currentId = null;
                 player.style.display = 'none';
                 errorBox.style.display = 'flex';
                 return;
             }
+            const sameVideo = id === currentId;
             currentId = id;
             player.style.display = '';
             errorBox.style.display = 'none';
-            player.setAttribute('playback-id', id);
+            if (start) player.setAttribute('start-time', start);
+            else player.removeAttribute('start-time');
+            if (!sameVideo) player.setAttribute('playback-id', id);
+            else if (start) player.currentTime = start;
         }
         window.addEventListener('hashchange', load);
         load();

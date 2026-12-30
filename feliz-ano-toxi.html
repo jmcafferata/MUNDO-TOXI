@@ -185,74 +185,135 @@
         var EVENT_START = isNaN(parsed) ? Date.parse(DEFAULT_START) : parsed;
 
         // clip: id de Mux, duración en segundos, título, from = segundo de inicio dentro del video (recortes).
-        // Un bloque sin clips queda en verde (pantalla de chroma) hasta que termina su horario.
+        // Slot: dura la suma de sus clips, salvo que se indique dur (recorte) o until (hasta ese segundo).
+        // Si en algún momento no hay clip, se ve verde (chroma).
         function c(id, dur, title, from) { return { id: id, dur: dur, title: title, from: from || 0 }; }
-        function s(title, min, clips) { return { title: title, min: min, clips: clips || [] }; }
+        function s(title, clips, opts) { return Object.assign({ title: title, clips: clips }, opts || {}); }
+
+        // Segundo (desde las 20:00) en que cae el año nuevo y minuto del video en que ocurre.
+        var NY_AT = 4 * 3600;
+        var NY_PREROLL = 300;
 
         var SLOTS = [
             // Bloque 20:00 – 22:00
-            s('MERS', 20, [
+            s('MERS', [
                 c('KMqFFjIjC4R7FafgSiwFb8oRnDDwkyzq7YDgcMsp9zg', 1070, 'MERS VLOG 1'),
                 c('tO6fLZLhMaKNEdsPPtavrKgXrEwKTqjCR1xhyI00rvM00', 87, 'El MERS llegó a Ballesteros')
             ]),
-            s('Moniyisus + ODELaR', 20, [
-                c('rQxbY62mGq2UQJ00zWRDXiRwBzP2vPZI9LkRLnMg8c5I', 868, 'MONIYISUS Navidad 2024'),
+            s('Moniyisus', [
+                c('rQxbY62mGq2UQJ00zWRDXiRwBzP2vPZI9LkRLnMg8c5I', 869, 'MONIYISUS Navidad 2024'),
                 c('02gDf9x8Z01J8ISIKrlC9DMItd02UI029ikQ1T29Sca02z1U', 53, 'MONIYISUS — Tráiler')
             ]),
-            s('Naranjax', 15),
-            s('Otro día en la red', 15, [
-                c('QUElHo8r5HtNqfh02XfGKm85jUJ01iTGbkyn2D4BeYNZI', 189, 'Capítulo 0 — T1 EP 1'),
-                c('K6p6zWxcLOtRXb02eWcic00RYQG8SwDxE014o9007ZTBwm8', 588, 'III — T1 EP 3')
+            s('Hedonismo y Seducción', [
+                c('LHWQ2M00sfpUylVuIfX1sTcr3glMguGuwW6lF5aTxTzc', 374, 'Hedonismo y Seducción'),
+                c('LsytAjQ02NdIG2Kh4lOPIAneHBKzTNoasBVOnLd3KHtM', 95, 'Tráiler'),
+                c('2EFUXtMAx4u7QFmnXYC01P00cgpa4z02QqKVgSAkcuqYpg', 102, 'Escena 1'),
+                c('XDIDz4TQ34vozsemiHeyuzMi6OuqQR7oAB1HHaVCIOA', 167, 'Escena 2')
             ]),
-            s('Concierto Hospital', 15),
-            s('Premios Toxi', 15),
-            s('Kabra de pata', 10),
-            s('Bitcoin Journey', 10),
+            s('ODELaR — Temporada 2 (1 a 8)', [
+                c('HRr2KXg2X800YNuos9Aj2LmZe8XIqHvTMgFrGKc7v7wQ', 189, '2x01 Volvé a ODELaR'),
+                c('3GyRcAnmXvKxvNVOLwctczd025sw3gYssdSP7X01miwRE', 418, '2x02 ODELaR El Musical'),
+                c('MLqVMQ4VqD79zGTUP1PQhdq9nmtPndTZPhNp01Q79Yuc', 390, '2x03 Duro de ODELaR (fragmento)'),
+                c('3qY2CPrEaeMkGsiL9BjhXOwalP4FMYNjDWTNdZq6Xuc', 229, '2x04 ODELaR sentado'),
+                c('jydbdxb5CFdw3XAeF2CvQJKTo02mHw9fc1HyVkIix3dQ', 340, '2x05 Mood ODELaR'),
+                c('r8Mu01Bwe7IFDFe5im464bYCKArGXTM1oLa5EhNEpcOI', 235, '2x06 Haga algo con las manos'),
+                c('rb7X8CjJduGfO00JKX9I3WJRWs01AJLWXvq4ihJoRwPzc', 224, '2x07 Usted qué ve'),
+                c('fuggP4bFLjVKYTlZiwyjRBGcVyemYJl9EgJ1hYRUj8c', 269, '2x08 Salga')
+            ]),
+            s('Música en TOXI', [
+                c('ec1emgWV3VZVz4G0200wUSiUrV5y4j8jlyjgC8JXn1rFs', 273, 'Palta and the Gang — Luna Park'),
+                c('XO02Zpx7C00piEu57q01h5mc00uNep013ezlp7nacEHb2LZQ', 314, 'Shiny Stockings — Brillo Urbano Big Band'),
+                c('A14ToM2G9Mmi101NejPlGtAjj8oNGWnyIt302xeWw3oHw', 605, 'After You\'re Gone — Fancy Dogs'),
+                c('mlTTKbkPDdOTvu963D1p00vz8pihOYpo2iefwZowJP6M', 242, 'Viaje — Fermín Tz'),
+                c('GHZVMKXJaoMnrUxUfVhSVn300gxnFxCSJKK01k3rOKmks', 35, 'Maxi Mancuso Quintet')
+            ]),
+            s('KABRADEPATA', [
+                c('yyJADkna02dmJtNdyUoHDOYQMcjsxKcjf63O00w01mm1ZI', 150, 'Fiesta en la Cocina'),
+                c('00VG6EL1oC4eI96PVQXeobbdZ6GBNwrmUAexIDdiMpTc', 160, 'Hipo Hip Hop'),
+                c('2M1OrsTy02LXxW9WxTqMgUxyCiKPzsjjPkor7ZCL9CfE', 230, 'Viaje a la Luna'),
+                c('jRBL9g01D6l9rIIL419200N4ZOQyA0202n9P02lI02eBof02IY', 81, '¿Qué es Mamarracho?')
+            ], { until: 7200 }),
 
             // Bloque 22:00 – 00:00
-            s('Detrás de las risas', 30, [
+            s('Detrás de las risas', [
                 c('Zt024bfBG5LGLnsYHY9VrMe2LbvRlInCPZBlGnhTrEWU', 1701, 'TOXI: Detrás de las risas')
             ]),
-            s('Moniyisus: ELO', 10, [
+            s('Moniyisus: ELO', [
                 c('8vsNgManYCAW6OAl3IJIRoWrqlQs4eIXWOwtxhrq5Ug', 400, 'ELO')
             ]),
-            s('Las formas del laberinto CCK', 15, [
+            s('Las formas del laberinto CCK', [
                 c('tUZ7gRedTD1q602xkadggUxC024cXAN7jxGhIfR73AbIE', 110, 'Palacio Libertad'),
                 c('StpQCayHgfczOfy8q9D2UctIoZDrnNTu02ULCQQQr9fA', 108, 'Tráiler'),
                 c('2r02CagTvJJIcQ6tp9z01xL5lnAJzRpRSpQrbN00fx8ZAQ', 71, 'Premuestra'),
                 c('lMXKqJZceO4ZN1acWwwBSJH38xGDPcRrJAwH9gns56U', 241, 'Recorrido completo'),
                 c('cseBPfceuHCbWY3D2OF7WMtQ7DmaYhSdR4ekSOD7QT4', 161, 'Yuyo Noé recorre la obra')
             ]),
-            s('Sinapsis: La obra', 20),
-            s('Diseño de entornos virtuales', 25, [
-                c('3BVE8OnOdAC02iUpm00HshLkRWnR4cQ7kFSaUEQoXR1IM', 1500, 'Diseño de entornos virtuales — Clase 00')
+            s('ODELaR — Temporada 2 (9 a 14) + Especial de Navidad', [
+                c('I437DoyKLu84rtSHU6hUBjvJp67Uq00z8fX02qOZERKHc', 421, '2x09 Confesiones de invierno'),
+                c('MMUOpgCFyh7aC7nfNz57oXKCJSZqgvHZqWLIdMxhSw00', 324, '2x10 Hágalo por su tía'),
+                c('YAuxwlUEKPg2PZ4UTXmJh6fl21nmd6mZYt7fsp02vQS4', 239, '2x11 Enfréntese'),
+                c('tOidQ5QkoNP00OAwEoz02HVWsrpgJLLKtlbFD01LHfGf34', 146, 'ODELAR: Especial de Navidad'),
+                c('QeD01l6eM5kdxSsYOdZQlcTjevR00AEwbDsD1CU4OxN8U', 236, '2x12 Cartas para Usted'),
+                c('llA8A1EJ02j3ikArgeN9Rp1IFQz2zyN2NVXZZYksYhIo', 276, '2x13 Búsquese'),
+                c('aPZpe01oZ9XaLOplOK6GIbDgGxknK6r18wEPOmrNQTRc', 225, '2x14 Esfuércese')
             ]),
-            s('Radiofarmacia', 20),
+            s('Diseño de entornos virtuales', [
+                c('3BVE8OnOdAC02iUpm00HshLkRWnR4cQ7kFSaUEQoXR1IM', 1388, 'Diseño de entornos virtuales — Clase 00')
+            ]),
+            s('Aguatierra', [
+                c('p75vcYJRLEjPMJo011Z1JOERMO5E013B02KCxYN5DR1Dg8', 605, 'Santuario del Maipo'),
+                c('J3XiOpt01f3wl2U003K9CMFhfkegXaa1fE6ksTn01sI4Nc', 248, 'Recorrido Tren Tren (fragmento)')
+            ]),
+
+            // Cuenta regresiva: arranca 5' antes de las 00:00. El año nuevo cae en el 1:18:20 del video (4700 s),
+            // por eso arranca en el 1:13:20 (4400 s).
+            s('Cuenta regresiva y año nuevo', [
+                c('dZ2mYyJ7JD7Ww01Qj9rpjxq02cB2O6WUXV5Fnx6ZNGKR4', 495, 'Wicked — Parte 1', 4400)
+            ], { at: NY_AT - NY_PREROLL, ny: true }),
 
             // Bloque 00:00 – 02:00
-            s('Herzfeld', 10),
-            s('Toxi Drone', 20, [
+            s('ODELaR — Temporada 2 (15 a 23)', [
+                c('Wf2eL028ATt6ZPvx00jswAMkQbJtg4qTZpre02pal8xtno', 100, '2x15 ODELaR 360'),
+                c('9QFMEWdi6lM4n7JWnS3jw8AmnzKX4mmvR9vWejsj3CA', 190, '2x16 Odelando bajo la lluvia'),
+                c('HJM6He1V008a81Rm002DaayCbhJm85mwiNau52yeM026Ec', 232, '2x17 Relájese (fragmento)'),
+                c('eB02ewl01bmuOcWcoIy6Dfqox027bfw3XZiX6hlamwd3Rw', 200, '2x18 Por qué el humanoide CREE (fragmento)'),
+                c('g4wyn42A0002WL5Bxzyh01FpK42vLLiBS15eIb01IHP1528', 176, '2x19 ¿Quiere ser su propio explotador?'),
+                c('2IfniYe5SYoskkAGQDfedv8VxP9OQZvIVU7o2E1fs900', 149, '2x20 Post-ODELaR'),
+                c('022eSJM00rqJ0142OnRP9SYvim87u7xvk00mWC8LpA9EeFA', 200, '2x21 ODELaR Animal (fragmento)'),
+                c('02tRwNhcnJPbuyxrB00pkbEUuB7r02Vmub1O5mU3CSx6QQ', 171, '2x22 Odelando por Rosario'),
+                c('ntpN019YVS8FnFx6GLWJkbwGQhbcCispsa01kdDzi9Ypk', 185, '2x23 Periodismo odeliano')
+            ]),
+            s('Toxi Drone', [
                 c('fQsnlov4HJ1dGFqLMgndQED7ryQKDcjd1J6X75nXCMk', 248, 'Embajada Yugoslava'),
                 c('2hIddE54PMpOL01pS00hxZgoqt7GbkbYlIJ00aI3ynneTs', 239, 'SUTEP — Recorrido drone'),
                 c('4vD7FFR27nzm8yLOPGcVHRaAHd01ODSw6RBQpMgLEU01E', 582, 'Ex Embajada Yugoslava — Recorrido')
             ]),
-            s('EDLP Drama: Wicked', 25),
-            s('Podcast Juana', 15),
-            s('EDLP Drama: Cherry Tree Lane', 25),
-            s('Jucamps', 25, [
+            s('EDLP Drama: Wicked', [
+                c('JF9ajELiHpjbxi01EknjBLJ9rF7EAOpO01o6b01u4e3lsY', 2791, 'The Wicked Witch of the West — Parte 2')
+            ], { dur: 1500 }),
+            s('EDLP Drama: Cherry Tree Lane', [
+                c('YHvCojYHxtocDVyyQC7CGp4i4cmR6vHuhbUO3DJZYxI', 4470, 'Cherry Tree Lane')
+            ], { dur: 1500 }),
+            s('Jucamps', [
                 c('2yiwT02f7uhnx6yX01qo4b52iffRv8CSVqyMBsYNR02zLY', 1333, 'IDA — Claire Fatale & Julian Camps')
-            ])
+            ], { until: 21600 })
         ];
 
         var acc = 0;
         SLOTS.forEach(function (slot, i) {
             slot.index = i;
             slot.start = acc;
-            acc += slot.min * 60;
+            var natural = slot.clips.reduce(function (sum, clip) { return sum + clip.dur; }, 0);
+            slot.dur = slot.dur || (slot.until ? slot.until - acc : natural);
+            if (slot.at !== undefined && slot.at !== acc) console.warn('Slot fuera de hora:', slot.title, acc, slot.at);
+            if (slot.dur > natural + 1) console.warn('Slot con huecos:', slot.title, slot.dur - natural);
+            acc += slot.dur;
             slot.end = acc;
+            slot.min = slot.dur / 60;
             slot.block = Math.floor(slot.start / 7200);
         });
         var TOTAL = acc;
+        if (TOTAL !== 21600) console.warn('La grilla no termina a las 02:00:', TOTAL);
 
         var pad = function (n) { return String(n).padStart(2, '0'); };
         var art = function (ms) { return new Date(ms - 3 * 3600 * 1000); };
@@ -398,7 +459,7 @@
         }
 
         function render(state, t) {
-            var label, title, sub = '', next = '—', pct = 0, curIndex = -1;
+            var label, title, sub = '', next = '—', pct = 0, chipPct = 0, curIndex = -1;
             if (state.phase === 'before') {
                 label = 'Empieza el ' + pad(art(EVENT_START).getUTCDate()) + '/' + pad(art(EVENT_START).getUTCMonth() + 1) + ' a las ' + hhmm(EVENT_START);
                 title = 'Feliz año TOXI';
@@ -414,10 +475,17 @@
                 curIndex = slot.index;
                 label = 'Ahora · ' + slotTime(slot);
                 title = slot.title;
-                if (state.clip && state.clip.title !== slot.title) sub = state.clip.title;
-                var nx = SLOTS[slot.index + 1];
-                next = nx ? slotTime(nx) + ' · ' + nx.title : 'Fin de la transmisión';
-                pct = Math.min(100, state.off / (slot.end - slot.start) * 100);
+                pct = Math.min(100, state.off / slot.dur * 100);
+                chipPct = pct;
+                if (slot.ny) {
+                    var year = art(EVENT_START + NY_AT * 1000).getUTCFullYear();
+                    sub = t < NY_AT ? 'Faltan ' + countdown(NY_AT - t) + ' para el ' + year : '¡Feliz ' + year + '!';
+                    next = 'Feliz año TOXI';
+                } else {
+                    if (state.clip && state.clip.title !== slot.title) sub = state.clip.title;
+                    var nx = SLOTS[slot.index + 1];
+                    next = nx ? slotTime(nx) + ' · ' + nx.title : 'Fin de la transmisión';
+                }
             }
 
             var key = label + '|' + title + '|' + sub + '|' + next;
@@ -428,7 +496,7 @@
                 el.sub.textContent = sub;
                 el.next.textContent = next;
                 document.title = state.phase === 'live' ? title + ' — FELIZ AÑO TOXI' : 'FELIZ AÑO TOXI';
-            } else if (state.phase === 'before') {
+            } else if (state.phase === 'before' || (state.slot && state.slot.ny)) {
                 el.sub.textContent = sub;
             }
             el.fill.style.width = pct + '%';
@@ -436,7 +504,7 @@
             chips.forEach(function (chip, i) {
                 var cls = 'chip' + (i < curIndex ? ' past' : i === curIndex ? ' now' : '');
                 if (chip.node.className !== cls) chip.node.className = cls;
-                chip.fill.style.width = i === curIndex ? pct + '%' : '0';
+                chip.fill.style.width = i === curIndex ? chipPct + '%' : '0';
             });
         }
 
