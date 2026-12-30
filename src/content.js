@@ -156,6 +156,7 @@ export const CONTENT_SOURCE = [
     { id: 'tOidQ5QkoNP00OAwEoz02HVWsrpgJLLKtlbFD01LHfGf34', duration: 146, title: 'ODELAR: Especial de Navidad', slug: '', type: 'narrativo', year: 2026, onTV: true, release: '2026-12-24T13:50:00', collections: ['otro-dia-en-la-red'] },
     { id: 'dZ2mYyJ7JD7Ww01Qj9rpjxq02cB2O6WUXV5Fnx6ZNGKR4', duration: 4895.808544, title: 'The Wicked Witch of the West — Parte 1 — EDLP Drama', slug: '', type: 'evento', year: 2026, onTV: true, release: '2026-12-28T22:40:00', collections: ['edlp-drama', 'toxi-teatro'] },
     { id: 'JF9ajELiHpjbxi01EknjBLJ9rF7EAOpO01o6b01u4e3lsY', duration: 2791.289467, title: 'The Wicked Witch of the West — Parte 2 — EDLP Drama', slug: '', type: 'evento', year: 2026, onTV: true, release: '2026-12-28T22:41:00', collections: ['edlp-drama', 'toxi-teatro'] },
+      { id: 'YHvCojYHxtocDVyyQC7CGp4i4cmR6vHuhbUO3DJZYxI', duration: 4469.6745, title: 'Cherry Tree Lane — EDLP Drama', slug: '', type: 'evento', year: 2026, onTV: true, release: '2026-12-30T16:30:00', collections: ['edlp-drama', 'toxi-teatro'] },
 
 
   
