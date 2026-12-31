@@ -189,6 +189,19 @@
         // Si en algún momento no hay clip, se ve verde (chroma).
         function c(id, dur, title, from) { return { id: id, dur: dur, title: title, from: from || 0 }; }
         function s(title, clips, opts) { return Object.assign({ title: title, clips: clips }, opts || {}); }
+        // k recortes de len segundos del mismo video, repartidos entre first y last (fracciones de la duración total).
+        function cuts(id, total, title, k, len, first, last) {
+            var out = [];
+            for (var i = 0; i < k; i++) {
+                var f = k === 1 ? first : first + (last - first) * i / (k - 1);
+                out.push(c(id, len, title + ' · recorte ' + (i + 1) + '/' + k, Math.floor(total * f)));
+            }
+            return out;
+        }
+        // Lo mismo para una lista de videos [id, duración total, título].
+        function many(list, k, len, first, last) {
+            return list.reduce(function (acc, v) { return acc.concat(cuts(v[0], v[1], v[2], k, len, first, last)); }, []);
+        }
 
         // Segundo (desde las 20:00) en que cae el año nuevo y minuto del video en que ocurre.
         var NY_AT = 4 * 3600;
@@ -197,56 +210,81 @@
         var SLOTS = [
             // Bloque 20:00 – 22:00
             s('MERS', [
-                c('KMqFFjIjC4R7FafgSiwFb8oRnDDwkyzq7YDgcMsp9zg', 1070, 'MERS VLOG 1'),
+                c('KMqFFjIjC4R7FafgSiwFb8oRnDDwkyzq7YDgcMsp9zg', 148, 'MERS VLOG 1 (recorte)', 267),
+                c('m400b5KKa9zFXdB7pzc00X6U5mekfteej8WHQbI6UR102g', 148, 'MERS VLOG 2 (recorte)', 148),
+                c('7aA401UGod4t2zsaIWxH3KEwjMKcO1EuJF1gMvks9C4E', 148, 'MERS VLOG 3 (recorte)', 84),
+                c('9orOWaGSufTUXAV02t1i3RVFlz41NHeZDMEUZQSUA202E', 148, 'MERS VLOG 4 (recorte)', 176),
+                c('VdEEcI601TJyUEz535TNYWDpWDU3I02xjdXWbW6Pozt7Y', 148, 'MERS VLOG 5 (recorte)', 323),
+                c('2pvsoB4YE81IJwB3miI9hD7p02VAInuLagXPx01S2f02ao', 148, 'MERS VLOG 6 (recorte)', 259),
                 c('tO6fLZLhMaKNEdsPPtavrKgXrEwKTqjCR1xhyI00rvM00', 87, 'El MERS llegó a Ballesteros')
             ]),
             s('Moniyisus', [
+                c('02gDf9x8Z01J8ISIKrlC9DMItd02UI029ikQ1T29Sca02z1U', 53, 'MONIYISUS — Tráiler'),
                 c('rQxbY62mGq2UQJ00zWRDXiRwBzP2vPZI9LkRLnMg8c5I', 869, 'MONIYISUS Navidad 2024'),
-                c('02gDf9x8Z01J8ISIKrlC9DMItd02UI029ikQ1T29Sca02z1U', 53, 'MONIYISUS — Tráiler')
+                c('8vsNgManYCAW6OAl3IJIRoWrqlQs4eIXWOwtxhrq5Ug', 400, 'ELO')
             ]),
             s('Hedonismo y Seducción', [
-                c('LHWQ2M00sfpUylVuIfX1sTcr3glMguGuwW6lF5aTxTzc', 374, 'Hedonismo y Seducción'),
                 c('LsytAjQ02NdIG2Kh4lOPIAneHBKzTNoasBVOnLd3KHtM', 95, 'Tráiler'),
                 c('2EFUXtMAx4u7QFmnXYC01P00cgpa4z02QqKVgSAkcuqYpg', 102, 'Escena 1'),
                 c('XDIDz4TQ34vozsemiHeyuzMi6OuqQR7oAB1HHaVCIOA', 167, 'Escena 2')
             ]),
             s('ODELaR — Temporada 2 (1 a 8)', [
-                c('HRr2KXg2X800YNuos9Aj2LmZe8XIqHvTMgFrGKc7v7wQ', 189, '2x01 Volvé a ODELaR'),
-                c('3GyRcAnmXvKxvNVOLwctczd025sw3gYssdSP7X01miwRE', 418, '2x02 ODELaR El Musical'),
-                c('MLqVMQ4VqD79zGTUP1PQhdq9nmtPndTZPhNp01Q79Yuc', 390, '2x03 Duro de ODELaR (fragmento)'),
-                c('3qY2CPrEaeMkGsiL9BjhXOwalP4FMYNjDWTNdZq6Xuc', 229, '2x04 ODELaR sentado'),
-                c('jydbdxb5CFdw3XAeF2CvQJKTo02mHw9fc1HyVkIix3dQ', 340, '2x05 Mood ODELaR'),
-                c('r8Mu01Bwe7IFDFe5im464bYCKArGXTM1oLa5EhNEpcOI', 235, '2x06 Haga algo con las manos'),
-                c('rb7X8CjJduGfO00JKX9I3WJRWs01AJLWXvq4ihJoRwPzc', 224, '2x07 Usted qué ve'),
-                c('fuggP4bFLjVKYTlZiwyjRBGcVyemYJl9EgJ1hYRUj8c', 269, '2x08 Salga')
-            ]),
-            s('Música en TOXI', [
-                c('ec1emgWV3VZVz4G0200wUSiUrV5y4j8jlyjgC8JXn1rFs', 273, 'Palta and the Gang — Luna Park'),
-                c('XO02Zpx7C00piEu57q01h5mc00uNep013ezlp7nacEHb2LZQ', 314, 'Shiny Stockings — Brillo Urbano Big Band'),
-                c('A14ToM2G9Mmi101NejPlGtAjj8oNGWnyIt302xeWw3oHw', 605, 'After You\'re Gone — Fancy Dogs'),
-                c('mlTTKbkPDdOTvu963D1p00vz8pihOYpo2iefwZowJP6M', 242, 'Viaje — Fermín Tz'),
-                c('GHZVMKXJaoMnrUxUfVhSVn300gxnFxCSJKK01k3rOKmks', 35, 'Maxi Mancuso Quintet')
+                c('HRr2KXg2X800YNuos9Aj2LmZe8XIqHvTMgFrGKc7v7wQ', 60, '2x01 Volvé a ODELaR (recorte)', 40),
+                c('3GyRcAnmXvKxvNVOLwctczd025sw3gYssdSP7X01miwRE', 60, '2x02 ODELaR El Musical (recorte)', 100),
+                c('MLqVMQ4VqD79zGTUP1PQhdq9nmtPndTZPhNp01Q79Yuc', 60, '2x03 Duro de ODELaR (recorte)', 190),
+                c('3qY2CPrEaeMkGsiL9BjhXOwalP4FMYNjDWTNdZq6Xuc', 60, '2x04 ODELaR sentado (recorte)', 55),
+                c('jydbdxb5CFdw3XAeF2CvQJKTo02mHw9fc1HyVkIix3dQ', 60, '2x05 Mood ODELaR (recorte)', 85),
+                c('r8Mu01Bwe7IFDFe5im464bYCKArGXTM1oLa5EhNEpcOI', 60, '2x06 Haga algo con las manos (recorte)', 55),
+                c('rb7X8CjJduGfO00JKX9I3WJRWs01AJLWXvq4ihJoRwPzc', 60, '2x07 Usted qué ve (recorte)', 55),
+                c('fuggP4bFLjVKYTlZiwyjRBGcVyemYJl9EgJ1hYRUj8c', 60, '2x08 Salga (recorte)', 65)
             ]),
             s('KABRADEPATA', [
                 c('yyJADkna02dmJtNdyUoHDOYQMcjsxKcjf63O00w01mm1ZI', 150, 'Fiesta en la Cocina'),
                 c('00VG6EL1oC4eI96PVQXeobbdZ6GBNwrmUAexIDdiMpTc', 160, 'Hipo Hip Hop'),
-                c('2M1OrsTy02LXxW9WxTqMgUxyCiKPzsjjPkor7ZCL9CfE', 230, 'Viaje a la Luna'),
-                c('jRBL9g01D6l9rIIL419200N4ZOQyA0202n9P02lI02eBof02IY', 81, '¿Qué es Mamarracho?')
-            ], { until: 7200 }),
+                c('2M1OrsTy02LXxW9WxTqMgUxyCiKPzsjjPkor7ZCL9CfE', 230, 'Viaje a la Luna')
+            ]),
+            s('TOXI University (recortes)',
+                many([
+                    ['RSWU4WdVz3eD3yoZalubHKBGZMfB00Z00PJgK7KVp6zN00', 5804, 'Masterclass de Python — Nicolás Martorell'],
+                    ['86NmIj818900IFXfcwEhIyZO3TkP7lYd6NOfqOP8ZSCQ', 6958, 'IA, Abogacía y Modernización Judicial — Ian Silberberg'],
+                    ['qM33QmuwmXJsibPHXJMbFh02V9gT2s7HDEO00v9VB7mHY', 4984, 'TOXI Seminars II — Peronismos'],
+                    ['mPjmV4M6XqBRFrJ601lCbF8C6fT8fxE2GOvxbRA2rKj4', 7173, 'Primera Masterclass de Alfredo Cafferata — MERS'],
+                    ['Zwiioqa2AnWflY2z77Bte4sw8NvhxRisvrhhD6N01liY', 6197, 'Segunda Masterclass de Alfredo Cafferata — MERS'],
+                    ['f4FM8I2o601E8lEOzmrFv19d2Dl01lItUURwcP3HxDup4', 5159, 'Tercera Masterclass de Alfredo Cafferata — MERS'],
+                    ['agfEm3toRbicITlQJbJ4ppPrv700kzCrHmFczRDhmcf8', 5694, 'Storytelling y Transgresión — Gael P. Rossi'],
+                    ['N5ISPSMoo502IHjTdvQt02GeR7xgJUiCFTlxrBLLIhpcg', 2581, 'Literatura y Realidad Virtual — Ana Arzoumanian'],
+                    ['M00TY2CGCrZwW2KJu012sRVVRLyng00qIPB7018VA5zZm00M', 11014, 'Masterclass de Streaming — Juan Manuel Cafferata']
+                ], 3, 85, 0.12, 0.64)
+                    .concat([c('DE01AR1H01dk7JY9q8RsBP7jk122hRQaxKkMJRxirNQWM', 152, 'Mentoría de comunicación, locución y doblaje — Demi Roch')])
+            ),
+            s('EDLP Drama: Cherry Tree Lane (recortes)',
+                cuts('YHvCojYHxtocDVyyQC7CGp4i4cmR6vHuhbUO3DJZYxI', 4470, 'Cherry Tree Lane', 8, 135, 0.06, 0.8),
+                { until: 7200 }
+            ),
 
             // Bloque 22:00 – 00:00
             s('Detrás de las risas', [
                 c('Zt024bfBG5LGLnsYHY9VrMe2LbvRlInCPZBlGnhTrEWU', 1701, 'TOXI: Detrás de las risas')
             ]),
-            s('Moniyisus: ELO', [
-                c('8vsNgManYCAW6OAl3IJIRoWrqlQs4eIXWOwtxhrq5Ug', 400, 'ELO')
-            ]),
+            s('Cine TOXI (pedacitos)', [
+                c('Lsb01QL2dVq63701jEQ01d2DgIo4T2ZzNnRSGNIYeCpX4s', 17, 'Detrás de las Risas — Teaser')
+            ].concat(
+                cuts('B02Qs6Wm3TGMjxm5EZKRowHdNTUPb020048AMJa45YDXVM', 1061, '17 Minutos con Cata', 2, 45, 0.2, 0.6),
+                [
+                    c('IHikcrMnpK00Dxsyb7xKpi1qpju01I00JmCpNXXrhg1WZg', 45, 'Detective Noir (recorte)', 60),
+                    c('RUULhR2QDMRZT01YDXggu7WPKI01nzGyzvK1RPwGY3GyQ', 45, 'Ver para Coger (recorte)', 150),
+                    c('FZAP5bJ2O5L16da7Ls1YdSGIiGEZfqTf02dR46z8tfk00', 45, 'Cuento de la Selva (recorte)', 200),
+                    c('xNpGxSdaSkdi8bqzGoQzAo3laBVRgec8t3T827yrT8M', 45, 'La Irracional (recorte)', 60),
+                    c('X7YJlq50211xQS2d9Vi01aD3QY8QKx8nJOC2hWD1ELc5k', 45, 'Para Qué Sirve Todo Esto (recorte)', 70),
+                    c('HPsNUFZfR8NY6Tq2qv02NToxV8noBJ8BAGDE59OCD01Kc', 45, 'Pierrot le Bolou (recorte)', 70),
+                    c('A7KK900TZvE7DOahDzDEncIz02GbxxJz8IJo01DCaVbOvE', 45, 'Sábado a la Noche (recorte)', 80)
+                ]
+            )),
             s('Las formas del laberinto CCK', [
-                c('tUZ7gRedTD1q602xkadggUxC024cXAN7jxGhIfR73AbIE', 110, 'Palacio Libertad'),
                 c('StpQCayHgfczOfy8q9D2UctIoZDrnNTu02ULCQQQr9fA', 108, 'Tráiler'),
                 c('2r02CagTvJJIcQ6tp9z01xL5lnAJzRpRSpQrbN00fx8ZAQ', 71, 'Premuestra'),
-                c('lMXKqJZceO4ZN1acWwwBSJH38xGDPcRrJAwH9gns56U', 241, 'Recorrido completo'),
-                c('cseBPfceuHCbWY3D2OF7WMtQ7DmaYhSdR4ekSOD7QT4', 161, 'Yuyo Noé recorre la obra')
+                c('cseBPfceuHCbWY3D2OF7WMtQ7DmaYhSdR4ekSOD7QT4', 161, 'Yuyo Noé recorre la obra'),
+                c('tUZ7gRedTD1q602xkadggUxC024cXAN7jxGhIfR73AbIE', 110, 'Palacio Libertad')
             ]),
             s('ODELaR — Temporada 2 (9 a 14) + Especial de Navidad', [
                 c('I437DoyKLu84rtSHU6hUBjvJp67Uq00z8fX02qOZERKHc', 421, '2x09 Confesiones de invierno'),
@@ -258,12 +296,36 @@
                 c('aPZpe01oZ9XaLOplOK6GIbDgGxknK6r18wEPOmrNQTRc', 225, '2x14 Esfuércese')
             ]),
             s('Diseño de entornos virtuales', [
-                c('3BVE8OnOdAC02iUpm00HshLkRWnR4cQ7kFSaUEQoXR1IM', 1388, 'Diseño de entornos virtuales — Clase 00')
+                c('3BVE8OnOdAC02iUpm00HshLkRWnR4cQ7kFSaUEQoXR1IM', 61, 'Clase 00', 539),
+                c('e9kTmIKu4eAQkWbw7Y00MhMWAesefg9b7XuQPfHdGwYc', 61, 'Introducción al modelado I · 01', 310),
+                c('pa500VHh00eyZ00A8iNqhx7HRoi02zjNjFhkdttSzeeJWbs', 61, 'Introducción al modelado I · 02', 1077),
+                c('JgQ4jJgRFCl6H029viZJxKYum6wa3uHWfCZ4FIxSkCNg', 61, 'Introducción al modelado I · 03', 269),
+                c('fKc8AjRvu4tkLDpQJnDgl00wGInHCZfPI7xKKSmLv7fI', 61, 'Modelado de props I · 01', 1274),
+                c('ZnAhLHegHRllw8eEvvAcgMBuAh5dRjP8UOgAC6u02GBo', 61, 'Modelado de props I · 02', 560),
+                c('MBLpySzVnCNiQ701A53UNEvw2T12LmDxK00yeHfCFcfVE', 61, 'Texturizado y ensamblado · 01', 649),
+                c('GMKwIO6JSZrspQvXnhuZNqVrP01TR00PL4aMWNMRoAHFg', 61, 'Texturizado y ensamblado · 02', 1321),
+                c('ZnTUHNdUe200Q4KcIetZCrPesk027de2f3du4RPujKsRA', 60, 'Texturizado y ensamblado · 03', 53),
+                c('ufCsKQFjiAD5mhZjfH3SUWcQDkJ5f1UhooHqQxpsnoY', 60, 'Texturizado y ensamblado · 04', 102),
+                c('x00HD0278JuHcceYeoa3ABjqT4Uq01zse02KteFCDUiMkJs', 60, 'Texturizado y ensamblado · 05', 41),
+                c('rfi2WhC6kcBOmLbSEajKBQ4nv39JM01J3uOelihD6sWM', 60, 'Texturizado y ensamblado · 06', 692),
+                c('QqLyTeWoopNADlwAYMezmMa02x991J0101JpseHs02WNwGA', 60, 'Iluminación en Unity I', 902),
+                c('jE00IywasZxwgoBKGP102m3a7TiIZ25fog68VCNhf00Uzg', 60, 'Iluminación en Unity II', 435),
+                c('gSLvDjrc01DoxIEyJIWRar00cQN5yKdTjplJ8x7xpemCU', 60, 'Introducción al modelado de exteriores', 2051),
+                c('YbSeScIr2I7NY1bJrUogNRecZo8tZqXCnzxNwPJQGqA', 60, 'Modelado de exteriores · calle modular I', 1953),
+                c('aDEVkhCCP28l6ZG8d9AruqnBfdmBPCqaMlZA01vfWnyM', 60, 'Modelado de exteriores · calle modular II', 2341),
+                c('o1YqWmOiy00PvMXWFJ2W65ThZNjesWBJMYIirOQ01agSk', 60, 'Introducción a los nodos de geometría', 1636),
+                c('SXEeBitzDlCdMfNiG3crdF02I02FtNogSsl1K8kDGFbzo', 60, 'Generador de árboles procedural', 1976),
+                c('OyAs00yyemffEIJaVEPLkVfK00d1SOfkjy6Slm13YdafI', 60, 'Módulos de los edificios I', 896),
+                c('ouzHsvjCnOPYBCCabN00dtOae62EVvkhxwaMhpPiiODI', 60, 'Módulos de los edificios II', 285),
+                c('t02e8FfE6RuAUUvDvp008rvGrBDOgovhc68I02fTlgIZpU', 60, 'Empezamos a elevarnos I', 808),
+                c('6qXbflxj3ol7Li004VRClZIE9EHDkA8MqvrStjGr8i02s', 60, 'Empezamos a elevarnos II', 586)
             ]),
             s('Aguatierra', [
-                c('p75vcYJRLEjPMJo011Z1JOERMO5E013B02KCxYN5DR1Dg8', 605, 'Santuario del Maipo'),
-                c('J3XiOpt01f3wl2U003K9CMFhfkegXaa1fE6ksTn01sI4Nc', 248, 'Recorrido Tren Tren (fragmento)')
-            ]),
+                c('p75vcYJRLEjPMJo011Z1JOERMO5E013B02KCxYN5DR1Dg8', 605, 'Santuario del Maipo')
+            ].concat(
+                cuts('pgnh8KYHVuAi8LP2aqe02furPECSSxx6w4YzqELBA3Vw', 1951, 'Centro de demostración', 3, 60, 0.1, 0.7),
+                [c('J3XiOpt01f3wl2U003K9CMFhfkegXaa1fE6ksTn01sI4Nc', 287, 'Recorrido Tren Tren (recorte)')]
+            )),
 
             // Cuenta regresiva: arranca 5' antes de las 00:00. El año nuevo cae en el 1:18:20 del video (4700 s),
             // por eso arranca en el 1:13:20 (4400 s).
@@ -276,7 +338,7 @@
                 c('Wf2eL028ATt6ZPvx00jswAMkQbJtg4qTZpre02pal8xtno', 100, '2x15 ODELaR 360'),
                 c('9QFMEWdi6lM4n7JWnS3jw8AmnzKX4mmvR9vWejsj3CA', 190, '2x16 Odelando bajo la lluvia'),
                 c('HJM6He1V008a81Rm002DaayCbhJm85mwiNau52yeM026Ec', 232, '2x17 Relájese (fragmento)'),
-                c('eB02ewl01bmuOcWcoIy6Dfqox027bfw3XZiX6hlamwd3Rw', 200, '2x18 Por qué el humanoide CREE (fragmento)'),
+                c('eB02ewl01bmuOcWcoIy6Dfqox027bfw3XZiX6hlamwd3Rw', 266, '2x18 Por qué el humanoide CREE'),
                 c('g4wyn42A0002WL5Bxzyh01FpK42vLLiBS15eIb01IHP1528', 176, '2x19 ¿Quiere ser su propio explotador?'),
                 c('2IfniYe5SYoskkAGQDfedv8VxP9OQZvIVU7o2E1fs900', 149, '2x20 Post-ODELaR'),
                 c('022eSJM00rqJ0142OnRP9SYvim87u7xvk00mWC8LpA9EeFA', 200, '2x21 ODELaR Animal (fragmento)'),
@@ -284,19 +346,46 @@
                 c('ntpN019YVS8FnFx6GLWJkbwGQhbcCispsa01kdDzi9Ypk', 185, '2x23 Periodismo odeliano')
             ]),
             s('Toxi Drone', [
-                c('fQsnlov4HJ1dGFqLMgndQED7ryQKDcjd1J6X75nXCMk', 248, 'Embajada Yugoslava'),
                 c('2hIddE54PMpOL01pS00hxZgoqt7GbkbYlIJ00aI3ynneTs', 239, 'SUTEP — Recorrido drone'),
                 c('4vD7FFR27nzm8yLOPGcVHRaAHd01ODSw6RBQpMgLEU01E', 582, 'Ex Embajada Yugoslava — Recorrido')
             ]),
-            s('EDLP Drama: Wicked', [
-                c('JF9ajELiHpjbxi01EknjBLJ9rF7EAOpO01o6b01u4e3lsY', 2791, 'The Wicked Witch of the West — Parte 2')
-            ], { dur: 1500 }),
-            s('EDLP Drama: Cherry Tree Lane', [
-                c('YHvCojYHxtocDVyyQC7CGp4i4cmR6vHuhbUO3DJZYxI', 4470, 'Cherry Tree Lane')
-            ], { dur: 1500 }),
-            s('Jucamps', [
-                c('2yiwT02f7uhnx6yX01qo4b52iffRv8CSVqyMBsYNR02zLY', 1333, 'IDA — Claire Fatale & Julian Camps')
-            ], { until: 21600 })
+            s('Hotel Oriente', [
+                c('iytKgjz1JJhz3Kl01WLcTCFZ9DTVClWf00kn71ACPW1AU', 340, 'Hotel Oriente'),
+                c('iVB2ZU00L1WZDQJpqXrIAMg02Cmq4l6C2kKnP02sNP01CQM', 687, 'Detrás de Escena')
+            ]),
+            s('TOXI University: Nucleoeléctrica Argentina', [
+                c('ngnshlIaySF7wJtmMz1t02JZhq82Gx72vT02uFge2LpW8', 111, 'Introducción — Intro'),
+                c('mSeLCTcQ015jb2FuMGZdsRstghKaSva1mQEkguA6RpL00', 14, 'Parte 1'),
+                c('PEALIt3vvCwLjOzgPV1NQ8G02vXcFsnb6ZbEMrOJ6wb8', 16, 'Parte 2'),
+                c('e73gUipaxinHtRUP6pQCWp2CQWK3349iAwdxN2dZgFA', 41, 'Parte 3'),
+                c('K84F8v01d9ijx8JxeVqDklGe1r2kP33H02JeS00b00OKZAw', 40, 'Parte 5 (Intro)'),
+                c('S6GUNb8EnO2ANAYbsmqHYy3DKd9ZxFDHuOa4DiqKTDA', 6, 'Parte 5'),
+                c('FfvoHym7IXurrSvEX1FRosf02eQFwof2200sy4lqzh3Qw', 40, 'Parte 6'),
+                c('rrWevkmdoY2MlJhUKozgbgM6oSpOWKQtdE36SOV2Gag', 49, 'Parte 7'),
+                c('7fuK02MJ1a6UYp7n0001JA4X01e1ClIBcRDrw02mkaloWJt00', 31, 'Parte 8'),
+                c('Qnuv4U4IX71z00lCf8CPq55khe7vC902FUXzL4hUBsj94', 149, 'Parte 9'),
+                c('N502hhRMzK6GwfOJoLMms3BW6TXncTgl201LR3Itc9H5U', 42, 'Parte 10'),
+                c('zF3wbGrKZLVcyqtCgCUgP01lwlSQtXtdTLhd02vJK2j2U', 48, 'Parte 11'),
+                c('D0202H8xu02esa6cx5CHo9UjpZqdAjMFz9eapNkReLGZj4', 37, 'Parte 12')
+            ]),
+            s('Teatro TOXI (pedacitos)', many([
+                ['TP8tkLMpnOLNxwMom2JdlgdJtx9uduzh2xLBKtuhX34', 1764, 'AVENIDA Q 2024 — Detrás de escena'],
+                ['Mqf9GhKKFmd01IH28ITZ00KT4oGLxmr6gvqbNQjGIv301Y', 5564, 'We Will Rock You'],
+                ['00kmeFWt6viiA02WHx9P01PnsY1RolhnyufiNhf5na7VsE', 4863, 'The Greatest Showman — EDLP']
+            ], 3, 40, 0.15, 0.7)),
+            s('Xplora', [
+                c('Q02lOlARC2gR3N6wLFMXFPKy5vYf3FIwjMo7LEiBwI00o', 89, 'Dimensiones — Xplora')
+            ].concat(cuts('201g8UPZlZrwjqOv201VFUrPF7BlSHHnm02LUTEbZ009ZfA', 11669, 'Xplora Night Live 2', 1, 90, 0.3, 0.3))),
+            s('Pizza y Pagni · Noticias · TOXI Print', [
+                c('ascCA5hMxmuLlSRnYiRtuXj7P5hOJdC9ImyfKqaQsQo', 90, 'Pizza y Pagni — Piloto LN (recorte)', 600),
+                c('g2eZPBH3NFC0200PPn6G300KXzwEsAxO00dsjCwpoYNpOpg', 75, 'TOXI MEDIA NOTICIAS (recorte)', 60),
+                c('hE01Gd4qiaOQv9U029sfRefnM7zstvKsM024FVtTghN9ME', 90, 'TOXI Print I (recorte)', 3600)
+            ]),
+            s('EDLP Drama: Wicked (recortes)',
+                cuts('dZ2mYyJ7JD7Ww01Qj9rpjxq02cB2O6WUXV5Fnx6ZNGKR4', 4896, 'Wicked — Parte 1', 6, 173, 0.06, 0.7)
+                    .concat(cuts('JF9ajELiHpjbxi01EknjBLJ9rF7EAOpO01o6b01u4e3lsY', 2791, 'Wicked — Parte 2', 6, 173, 0.06, 0.75)),
+                { until: 21600 }
+            )
         ];
 
         var acc = 0;
