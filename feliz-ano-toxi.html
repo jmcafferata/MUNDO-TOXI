@@ -11,7 +11,7 @@
     <link rel="icon" href="/favicon.ico" />
     <script src="https://cdn.jsdelivr.net/npm/@mux/mux-player"></script>
     <style>
-        :root { --green: #00b140; --panel: #101010; }
+        :root { --green: #000; --panel: #101010; }
         *, *::before, *::after { box-sizing: border-box; }
         html { font-size: min(1.05vw, 1.9vh); }
         html, body {
@@ -33,7 +33,7 @@
             width: 100%;
             height: 100%;
             background: transparent;
-            --media-object-fit: contain;
+            --media-object-fit: cover;
             --media-background-color: transparent;
             --controls: none;
             pointer-events: none;
@@ -411,9 +411,10 @@
 
         var $ = function (id) { return document.getElementById(id); };
 
-        // UI: ?ui=0 la oculta desde el inicio; la tecla H o doble clic la alterna.
+        // UI: ?ui=0 la oculta desde el inicio; la tecla H o doble clic la alterna. ?bg=green da fondo chroma.
         var uiParam = new URLSearchParams(location.search).get('ui');
         if (uiParam === '0' || uiParam === 'off' || uiParam === 'false') document.body.classList.add('hide-ui');
+        if (new URLSearchParams(location.search).get('bg') === 'green') document.documentElement.style.setProperty('--green', '#00b140');
         function toggleUi() { document.body.classList.toggle('hide-ui'); }
         document.addEventListener('keydown', function (e) { if (e.key === 'h' || e.key === 'H') toggleUi(); });
         document.addEventListener('dblclick', toggleUi);

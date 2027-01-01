@@ -137,6 +137,11 @@
       "permanent": true
     },
     {
+      "source": "/",
+      "destination": "/tv/feliz-ano-toxi",
+      "permanent": false
+    },
+    {
       "source": "/project/:slug*",
       "destination": "/:slug*",
       "permanent": true
